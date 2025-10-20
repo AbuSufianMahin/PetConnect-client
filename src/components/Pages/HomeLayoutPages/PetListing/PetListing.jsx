@@ -91,7 +91,7 @@ const PetListing = () => {
             </div>
 
             {/* 🐾 Pet Cards */}
-            <div className="grid gap-2 lg:gap-4 grid-cols-1 md:grid-cols-2 xl:grid-cols-4">
+            <div className="grid gap-2 lg:gap-4 grid-cols-1 md:grid-cols-2 xl:grid-cols-4 mt-10">
                 {
                     isLoading || isChangingCategory ?
                         <>

@@ -3,8 +3,7 @@ import useAuth from './useAuth';
 import { useNavigate } from 'react-router';
 
 const axiosSecure = axios.create({
-    baseURL: 'http://localhost:3000'
-    // baseURL: 'https://petconnect-server.vercel.app'
+    baseURL: import.meta.env.MODE === 'development' ? 'http://localhost:3000' : import.meta.env.VERCEL_URL
 });
 
 
@@ -39,7 +38,7 @@ const useAxiosSecure = () => {
                 customMessage = error.response.data.message;
             }
 
-            // Set a consistent error message
+            //consistent error message
             error.message = customMessage;
 
             return Promise.reject(error);

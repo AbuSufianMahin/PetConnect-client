@@ -27,14 +27,6 @@ const ThemeButton = () => {
             >
                 {theme === "dark" ? "🌙" : "🌞"}
             </motion.div>
-
-            {/* Optional ripple effect */}
-            <motion.span
-                className="absolute w-32 h-32 bg-white opacity-20 rounded-full"
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ repeat: Infinity, duration: 2, repeatType: "reverse" }}
-            />
         </motion.button>
     );
 };

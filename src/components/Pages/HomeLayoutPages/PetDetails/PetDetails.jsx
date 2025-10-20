@@ -44,7 +44,7 @@ const PetDetails = () => {
     }
 
     return (
-        <div className="w-11/12 md:w-10/12 mx-auto mt-6 mb-12">
+        <div className="w-11/12 md:w-10/12 max-w-7xl mx-auto mt-6 mb-12">
             <Link
                 to={-1} // navigates back in history
                 className="ml-5 inline-flex items-center gap-2 font-bold duration-200 mb-5 hover:underline cursor-pointer"

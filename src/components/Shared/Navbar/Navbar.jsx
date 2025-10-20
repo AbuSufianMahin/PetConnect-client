@@ -207,7 +207,7 @@ const Navbar = () => {
                             :
                             <div className='flex items-center gap-2 justify-center'>
                                 <ThemeButton></ThemeButton>
-                                <Link to="/login"><Button variant={"outline"} className="rounded-xl text-secondary border-primary hover:border-accent">Login</Button></Link>
+                                <Link to="/login"><Button variant={"outline"} className="rounded-xl border-primary hover:text-current hover:border-accent">Login</Button></Link>
                                 <Link to="/register"><Button className="rounded-xl">Register</Button></Link>
                             </div>
                     }

@@ -155,7 +155,7 @@ const Navbar = () => {
                             </DrawerContent>
                         </Drawer>
                     </div>
-                    <PetConnectLogo></PetConnectLogo>
+                    <PetConnectLogo textColor={"text-white"}></PetConnectLogo>
                 </div>
 
 

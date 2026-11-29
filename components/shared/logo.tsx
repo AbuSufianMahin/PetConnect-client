@@ -1,0 +1,28 @@
+import Image from "next/image";
+import Link from "next/link";
+import { cn } from "@/lib/utils";
+
+export function Logo({ className }: { className?: string }) {
+  return (
+    <Link
+      href="/"
+      className={cn(
+        "inline-flex min-h-11 items-center gap-2.5 rounded-lg font-heading text-xl font-semibold tracking-[-0.02em]",
+        className,
+      )}
+    >
+      {/* The navy paw needs a light tile to read on the dark theme. */}
+      <span className="grid size-10 place-items-center rounded-lg dark:bg-[#f7f9f8]">
+        <Image
+          src="/images/petconnect-logo.png"
+          alt=""
+          width={36}
+          height={36}
+          priority
+          className="size-8"
+        />
+      </span>
+      PetConnect
+    </Link>
+  );
+}

@@ -9,7 +9,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-heading);
+  --font-heading: var(--font-display);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -39,6 +39,9 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-inverse: var(--inverse);
+  --color-inverse-foreground: var(--inverse-foreground);
+  --color-inverse-muted: var(--inverse-muted);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -49,72 +52,84 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.141 0.005 285.823);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.141 0.005 285.823);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.141 0.005 285.823);
-  --primary: oklch(0.518 0.253 323.949);
-  --primary-foreground: oklch(0.977 0.017 320.058);
-  --secondary: oklch(0.967 0.001 286.375);
-  --secondary-foreground: oklch(0.21 0.006 285.885);
-  --muted: oklch(0.967 0.001 286.375);
-  --muted-foreground: oklch(0.552 0.016 285.938);
-  --accent: oklch(0.967 0.001 286.375);
-  --accent-foreground: oklch(0.21 0.006 285.885);
+  /* Palette "teal on paper" (taste deal): off-white ground, one teal ink and action, matching the heart-and-paw logo. */
+  --background: #f7f9f8;
+  --foreground: #06525c;
+  --card: #ffffff;
+  --card-foreground: #06525c;
+  --popover: #ffffff;
+  --popover-foreground: #06525c;
+  --primary: #06525c;
+  --primary-foreground: #f7f9f8;
+  --secondary: #ebf0ee;
+  --secondary-foreground: #06525c;
+  --muted: #ebf0ee;
+  --muted-foreground: #2f737d;
+  --accent: #ebf0ee;
+  --accent-foreground: #06525c;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.92 0.004 286.32);
-  --input: oklch(0.92 0.004 286.32);
-  --ring: oklch(0.705 0.015 286.067);
-  --chart-1: oklch(0.833 0.145 321.434);
-  --chart-2: oklch(0.667 0.295 322.15);
-  --chart-3: oklch(0.591 0.293 322.896);
-  --chart-4: oklch(0.518 0.253 323.949);
-  --chart-5: oklch(0.452 0.211 324.591);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.141 0.005 285.823);
-  --sidebar-primary: oklch(0.591 0.293 322.896);
-  --sidebar-primary-foreground: oklch(0.977 0.017 320.058);
-  --sidebar-accent: oklch(0.967 0.001 286.375);
-  --sidebar-accent-foreground: oklch(0.21 0.006 285.885);
-  --sidebar-border: oklch(0.92 0.004 286.32);
-  --sidebar-ring: oklch(0.705 0.015 286.067);
+  --border: color-mix(in oklab, #06525c 14%, transparent);
+  --input: color-mix(in oklab, #06525c 22%, transparent);
+  --ring: #06525c;
+  --chart-1: #9fd3d8;
+  --chart-2: #4fa6ae;
+  --chart-3: #1f7c86;
+  --chart-4: #06525c;
+  --chart-5: #033a41;
+  --radius: 0.5rem;
+  --sidebar: #ebf0ee;
+  --sidebar-foreground: #06525c;
+  --sidebar-primary: #06525c;
+  --sidebar-primary-foreground: #f7f9f8;
+  --sidebar-accent: #dfe8e5;
+  --sidebar-accent-foreground: #06525c;
+  --sidebar-border: color-mix(in oklab, #06525c 14%, transparent);
+  --sidebar-ring: #06525c;
+
+  /* Inverse ground: the footer. */
+  --inverse: #06525c;
+  --inverse-foreground: #f7f9f8;
+  --inverse-muted: #c1d0d2;
+
+  --nav-h: 4.5rem;
 }
 
 .dark {
-  --background: oklch(0.141 0.005 285.823);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.21 0.006 285.885);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.21 0.006 285.885);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.452 0.211 324.591);
-  --primary-foreground: oklch(0.977 0.017 320.058);
-  --secondary: oklch(0.274 0.006 286.033);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.274 0.006 286.033);
-  --muted-foreground: oklch(0.705 0.015 286.067);
-  --accent: oklch(0.274 0.006 286.033);
-  --accent-foreground: oklch(0.985 0 0);
+  --background: #0b1d20;
+  --foreground: #e4efed;
+  --card: #10282c;
+  --card-foreground: #e4efed;
+  --popover: #10282c;
+  --popover-foreground: #e4efed;
+  --primary: #8fd3d9;
+  --primary-foreground: #04282d;
+  --secondary: #133034;
+  --secondary-foreground: #e4efed;
+  --muted: #133034;
+  --muted-foreground: #a3bfc2;
+  --accent: #133034;
+  --accent-foreground: #e4efed;
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.552 0.016 285.938);
-  --chart-1: oklch(0.833 0.145 321.434);
-  --chart-2: oklch(0.667 0.295 322.15);
-  --chart-3: oklch(0.591 0.293 322.896);
-  --chart-4: oklch(0.518 0.253 323.949);
-  --chart-5: oklch(0.452 0.211 324.591);
-  --sidebar: oklch(0.21 0.006 285.885);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.667 0.295 322.15);
-  --sidebar-primary-foreground: oklch(0.977 0.017 320.058);
-  --sidebar-accent: oklch(0.274 0.006 286.033);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.552 0.016 285.938);
+  --border: color-mix(in oklab, #e4efed 13%, transparent);
+  --input: color-mix(in oklab, #e4efed 18%, transparent);
+  --ring: #8fd3d9;
+  --chart-1: #c6eaec;
+  --chart-2: #8fd3d9;
+  --chart-3: #4fa6ae;
+  --chart-4: #1f7c86;
+  --chart-5: #06525c;
+  --sidebar: #10282c;
+  --sidebar-foreground: #e4efed;
+  --sidebar-primary: #8fd3d9;
+  --sidebar-primary-foreground: #04282d;
+  --sidebar-accent: #133034;
+  --sidebar-accent-foreground: #e4efed;
+  --sidebar-border: color-mix(in oklab, #e4efed 13%, transparent);
+  --sidebar-ring: #8fd3d9;
+
+  --inverse: #071518;
+  --inverse-foreground: #e4efed;
+  --inverse-muted: #a3bfc2;
 }
 
 @layer base {
@@ -126,5 +141,41 @@
   }
   html {
     @apply font-sans;
+    scroll-padding-top: calc(var(--nav-h) + 1rem);
   }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+/* Text link whose underline draws on hover. */
+@utility link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 220ms ease-out;
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+/* Magic UI theme toggler: the reveal is animated from script, not by the default cross-fade. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }

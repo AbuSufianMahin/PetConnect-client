@@ -42,6 +42,8 @@
   --color-inverse: var(--inverse);
   --color-inverse-foreground: var(--inverse-foreground);
   --color-inverse-muted: var(--inverse-muted);
+  --color-band-warm: var(--band-warm);
+  --color-band-cool: var(--band-cool);
   --color-hero: var(--hero);
   --color-hero-foreground: var(--hero-foreground);
   --color-hero-muted: var(--hero-muted);
@@ -96,6 +98,11 @@
   --inverse-foreground: #f7f6f3;
   --inverse-muted: #aaa4c0;
 
+  /* Home bands: full-width colour grounds taken from the hero, apricot from its amber word and
+     sky from its blue, so a group of sections reads as its own chapter. */
+  --band-warm: #f7e4cf;
+  --band-cool: #dce7f3;
+
   /* Home hero: a flat navy band in both themes, chosen to carry the amber changing word. */
   --hero: #16294a;
   --hero-foreground: #f5f1e8;
@@ -142,6 +149,10 @@
   --inverse: #0b0a0e;
   --inverse-foreground: #ecebe7;
   --inverse-muted: #a19ea8;
+
+  /* The same two hues sunk into the evening: a warm umber and a deep sky. */
+  --band-warm: #261c15;
+  --band-cool: #111c2e;
 
   /* Evening: the same navy a step deeper, still clearly blue rather than black. */
   --hero: #12233f;

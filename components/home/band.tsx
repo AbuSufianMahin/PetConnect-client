@@ -1,0 +1,43 @@
+import { cn } from "@/lib/utils";
+
+const tones = {
+  warm: { bg: "bg-band-warm", fill: "text-band-warm" },
+  cool: { bg: "bg-band-cool", fill: "text-band-cool" },
+} as const;
+
+// Two gentle crests across the width; filled below the line.
+const wave = "M0 28C120 8 240 8 360 28S600 48 720 28S960 8 1080 28S1320 48 1440 28V48H0Z";
+
+function Wave({ className }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 1440 48"
+      preserveAspectRatio="none"
+      className={cn("pointer-events-none absolute inset-x-0 block h-5 w-full sm:h-8 lg:h-12", className)}
+    >
+      <path d={wave} fill="currentColor" />
+    </svg>
+  );
+}
+
+// A full-width colour ground with wavy top and bottom edges that groups the home sections inside it
+// into one chapter. Both waves lie in the top padding of the section below them (the band's first
+// section, then the one after the band), so they never add to the gap between sections.
+export function Band({
+  tone,
+  className,
+  children,
+  ...props
+}: React.ComponentProps<"div"> & { tone: keyof typeof tones }) {
+  const t = tones[tone];
+  return (
+    <div className={cn("relative", t.bg, className)} {...props}>
+      {/* Top edge: the paper cut back over the band's straight top, filled from the top down to the curve. */}
+      <Wave className="-top-px -scale-y-100 text-background" />
+      {children}
+      {/* Bottom edge: the band's colour hanging into the next section, out of phase with the top. */}
+      <Wave className={cn("top-full -mt-px rotate-180", t.fill)} />
+    </div>
+  );
+}

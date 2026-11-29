@@ -254,7 +254,7 @@ function BoardSkeleton() {
 
 export function TopContributors() {
   return (
-    <section aria-labelledby="top-contributors-title" className="py-10 sm:py-20 lg:py-24">
+    <section aria-labelledby="top-contributors-title" className="pt-10 pb-8 sm:pt-16 sm:pb-12 lg:pt-20">
       <Container>
         <div className="grid gap-x-8 gap-y-3 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">

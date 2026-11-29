@@ -6,7 +6,7 @@ import { PetCategories } from "./pet-categories";
 
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="py-4 sm:py-6">
+    <section aria-labelledby="hero-title" className="pt-4 pb-8 sm:pt-6 sm:pb-12">
       <Container>
         <div className="overflow-hidden rounded-[1.75rem] border border-border bg-muted shadow-lg sm:rounded-[2rem] sm:shadow-xl dark:shadow-black/40">
           <div className="relative">

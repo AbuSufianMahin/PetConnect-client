@@ -143,16 +143,18 @@ function MissionLive() {
   }, [n]);
 
   return (
+    // The pinned frame pads itself (pt-8 sm:pt-12, pb-8 sm:pb-12), so the margin tops it up to the other
+    // sections' pt-10 sm:pt-16 lg:pt-20; padding here would change the 300svh scroll track.
     <section
       ref={sectionRef}
       aria-labelledby="mission-title"
-      className="relative mt-4 h-[300svh] sm:mt-6 lg:mt-24"
+      className="relative mt-2 h-[300svh] sm:mt-4 lg:mt-8"
     >
       <div
         ref={frameRef}
         className="sticky top-(--nav-h) h-[calc(100svh-var(--nav-h))] overflow-clip"
       >
-        <Container className="grid h-full grid-rows-[auto_minmax(0,1fr)] gap-6 pt-8 pb-4 sm:gap-8 sm:pt-12 sm:pb-6 max-lg:[@media(max-height:43.75rem)]:gap-3 max-lg:[@media(max-height:43.75rem)]:pt-4">
+        <Container className="grid h-full grid-rows-[auto_minmax(0,1fr)] gap-6 pt-8 pb-8 sm:gap-8 sm:pt-12 sm:pb-12 max-lg:[@media(max-height:43.75rem)]:gap-3 max-lg:[@media(max-height:43.75rem)]:pt-4">
           <MissionHead live />
 
           {/* The panel never covers the subject below xl: on a phone it sits under the photograph, on md and
@@ -228,7 +230,7 @@ function MissionLive() {
 
 function MissionAtRest() {
   return (
-    <section aria-labelledby="mission-title" className="pt-12 pb-16 sm:pt-18 sm:pb-24 lg:pt-36">
+    <section aria-labelledby="mission-title" className="pt-10 pb-8 sm:pt-16 sm:pb-12 lg:pt-20">
       <Container>
         <MissionHead />
         <ol className="mt-10 grid gap-10 sm:mt-14 sm:grid-cols-3 sm:gap-6">

@@ -201,6 +201,13 @@
    --rise sets the distance; delay with delay-*. */
 @theme {
   --animate-rise: rise 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  /* A slow float for small decorations, such as the FAQ's speech bubbles. */
+  --animate-bob: bob 5s ease-in-out infinite;
+  @keyframes bob {
+    50% {
+      transform: translate3d(0, -6px, 0);
+    }
+  }
   @keyframes rise {
     from {
       opacity: 0;

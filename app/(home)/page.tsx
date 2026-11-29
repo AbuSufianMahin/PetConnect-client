@@ -1,5 +1,6 @@
 import { AdoptionPath } from "@/components/home/adoption-path/adoption-path";
 import { Band } from "@/components/home/band";
+import { FAQ } from "@/components/home/faq/faq";
 import { Hero } from "@/components/home/hero/hero";
 import { Mission } from "@/components/home/mission/mission";
 import { TopContributors } from "@/components/home/top-contributors/top-contributors";
@@ -20,7 +21,7 @@ export default function HomePage() {
         {/* <DonationCampaigns /> */}
         <TopContributors />
       </Band>
-      {/* <FAQ /> */}
+      <FAQ />
     </>
   );
 }

@@ -61,7 +61,7 @@ function DesktopLinksWithPath() {
 function DesktopLinkList({ pathname }: { pathname: string | null }) {
   return (
     <NavigationMenu className="hidden lg:flex">
-      <NavigationMenuList>
+      <NavigationMenuList className="gap-2">
         {navWords.map((word) =>
           word.panel ? (
             <NavigationMenuItem key={word.href}>

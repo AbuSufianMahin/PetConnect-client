@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
   },
   cacheComponents: true,
+  // 90 is for large photographs, such as the auth page picture.
+  images: {
+    qualities: [75, 90],
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {

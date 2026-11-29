@@ -99,12 +99,12 @@ function DesktopLinkList({ pathname }: { pathname: string | null }) {
                       <ArrowRight aria-hidden className="transition-transform group-hover:translate-x-0.5" />
                     </span>
                     <Image
-                      src="/images/adopt-pet.jpg"
+                      src="/images/girl-and-puppy.webp"
                       alt="A child hugging a brown and white puppy on a city street"
-                      width={1920}
-                      height={1080}
+                      width={2000}
+                      height={2500}
                       sizes="20rem"
-                      className="aspect-video rounded-xl object-cover"
+                      className="aspect-video rounded-xl object-cover object-[55%_75%]"
                     />
                   </NavigationMenuLink>
                 </div>

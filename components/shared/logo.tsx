@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-export function Logo({ className }: { className?: string }) {
+export function Logo({ className, inverse = false }: { className?: string; inverse?: boolean }) {
   return (
     <Link
       href="/"
@@ -11,8 +11,8 @@ export function Logo({ className }: { className?: string }) {
         className,
       )}
     >
-      {/* The navy paw needs a light tile to read on the dark theme. */}
-      <span className="grid size-10 place-items-center rounded-lg dark:bg-[#f7f9f8]">
+      {/* The navy paw needs a light tile to read on a dark ground: the dark theme, or an ink bar. */}
+      <span className={cn("grid size-10 place-items-center rounded-lg dark:bg-[#f7f9f8]", inverse && "bg-[#f7f9f8]")}>
         <Image
           src="/images/petconnect-logo.png"
           alt=""

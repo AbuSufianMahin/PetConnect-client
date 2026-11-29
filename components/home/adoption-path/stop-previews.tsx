@@ -17,9 +17,9 @@ function Window({ page, className, children }: { page: string; className?: strin
     >
       <div className="flex items-center gap-2.5 border-b border-border bg-muted/70 px-3 py-1.5">
         <span className="flex gap-1">
-          <span className="size-1.5 rounded-full bg-foreground/20" />
-          <span className="size-1.5 rounded-full bg-foreground/20" />
-          <span className="size-1.5 rounded-full bg-foreground/20" />
+          {[0, 1, 2].map((d) => (
+            <span key={d} className="size-1.5 rounded-full bg-foreground/20" />
+          ))}
         </span>
         <span className="truncate text-[0.6875rem] text-muted-foreground">{page}</span>
       </div>
@@ -28,12 +28,13 @@ function Window({ page, className, children }: { page: string; className?: strin
   );
 }
 
-// A pointer resting on a control, to show it as something the step's person clicks.
+// A pointer resting on a control, to show it as something the step's person clicks. By default it sits
+// at the control's bottom-right corner.
 function Pointer({ className }: { className?: string }) {
   return (
     <MousePointer2
       className={cn(
-        "absolute size-4.5 fill-foreground stroke-background drop-shadow-[0_1px_1px_rgb(0_0_0/0.25)]",
+        "absolute -right-1.5 -bottom-3 size-4.5 fill-foreground stroke-background drop-shadow-[0_1px_1px_rgb(0_0_0/0.25)]",
         className,
       )}
       strokeWidth={1.5}
@@ -53,7 +54,7 @@ function Field({ label, value }: { label: string; value: string }) {
   );
 }
 
-function FindPreview() {
+export function FindPreview() {
   return (
     <Window page="Pet listing">
       <div className="flex items-center gap-2 rounded-md border border-input bg-card px-2.5 py-1.5 text-xs text-muted-foreground">
@@ -81,7 +82,7 @@ function FindPreview() {
   );
 }
 
-function StoryPreview() {
+export function StoryPreview() {
   return (
     <Window page="Pet details · Milo" className="flex items-center gap-3">
       <div className="relative size-20 shrink-0 overflow-hidden rounded-lg bg-muted sm:size-24">
@@ -106,7 +107,7 @@ function StoryPreview() {
   );
 }
 
-function RequestPreview() {
+export function RequestPreview() {
   return (
     <Window page="Pet details · Adoption request" className="grid gap-2">
       <div className="grid grid-cols-2 gap-2">
@@ -115,13 +116,13 @@ function RequestPreview() {
       </div>
       <span className="relative mt-1 justify-self-end rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground">
         Send request
-        <Pointer className="-right-1.5 -bottom-3" />
+        <Pointer />
       </span>
     </Window>
   );
 }
 
-function DecidePreview() {
+export function DecidePreview() {
   return (
     <Window page="Dashboard · Received adoption requests" className="flex flex-wrap items-center gap-2.5">
       <span className="grid size-8 shrink-0 place-items-center rounded-full bg-muted text-[0.6875rem] font-semibold">
@@ -134,7 +135,7 @@ function DecidePreview() {
       <span className="ml-auto flex gap-1.5 text-[0.6875rem] font-medium">
         <span className="relative rounded-md bg-primary px-2.5 py-1 text-primary-foreground">
           Accept
-          <Pointer className="-right-1.5 -bottom-3" />
+          <Pointer />
         </span>
         <span className="rounded-md border border-border px-2.5 py-1">Reject</span>
       </span>
@@ -142,7 +143,7 @@ function DecidePreview() {
   );
 }
 
-function HomePreview() {
+export function HomePreview() {
   return (
     <Window page="Pet details · Milo" className="flex items-center gap-3">
       <div className="relative size-12 shrink-0 overflow-hidden rounded-lg bg-muted">
@@ -158,5 +159,3 @@ function HomePreview() {
     </Window>
   );
 }
-
-export const stopPreviews = [FindPreview, StoryPreview, RequestPreview, DecidePreview, HomePreview];

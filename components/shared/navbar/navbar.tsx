@@ -15,7 +15,7 @@ const toggleClass = buttonVariants({ variant: "outline", size: "icon-lg" });
 // the band colours stay for separating sections.
 export function Navbar() {
   return (
-    <header className="sticky top-0 z-40 h-(--nav-h) bg-inverse text-inverse-foreground [&_:focus-visible]:outline-inverse-foreground">
+    <header className="sticky top-0 z-40 h-(--nav-h) bg-inverse text-inverse-foreground **:focus-visible:outline-inverse-foreground">
       <a
         href="#main"
         className="sr-only z-50 rounded-lg bg-primary px-4 py-3 font-medium text-primary-foreground focus:not-sr-only focus:absolute focus:top-3 focus:left-3"

@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import { PawPrint } from "lucide-react";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Container } from "@/components/shared/container";
+import { useMotionAllowed } from "@/hooks/use-motion-allowed";
 import { cn } from "@/lib/utils";
 
 const chapters = [
@@ -38,13 +39,6 @@ const pad = (v: number) => String(v).padStart(2, "0");
 
 // Live at every screen size whenever motion is allowed. Under reduced motion the chapters stand
 // side by side instead: the same words and pictures, nothing hidden.
-const reducedQuery = "(prefers-reduced-motion: reduce)";
-function subscribe(onChange: () => void) {
-  const rq = matchMedia(reducedQuery);
-  rq.addEventListener("change", onChange);
-  return () => rq.removeEventListener("change", onChange);
-}
-const canRun = () => !matchMedia(reducedQuery).matches;
 
 function MissionHead({ live = false }: { live?: boolean }) {
   return (
@@ -82,7 +76,7 @@ function MissionHead({ live = false }: { live?: boolean }) {
 }
 
 export function Mission() {
-  const live = useSyncExternalStore(subscribe, canRun, () => false);
+  const live = useMotionAllowed();
 
   return live ? <MissionLive /> : <MissionAtRest />;
 }

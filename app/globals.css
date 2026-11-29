@@ -42,6 +42,10 @@
   --color-inverse: var(--inverse);
   --color-inverse-foreground: var(--inverse-foreground);
   --color-inverse-muted: var(--inverse-muted);
+  --color-hero: var(--hero);
+  --color-hero-foreground: var(--hero-foreground);
+  --color-hero-muted: var(--hero-muted);
+  --color-hero-accent: var(--hero-accent);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -92,6 +96,12 @@
   --inverse-foreground: #f7f6f3;
   --inverse-muted: #aaa4c0;
 
+  /* Home hero: a flat navy band in both themes, chosen to carry the amber changing word. */
+  --hero: #16294a;
+  --hero-foreground: #f5f1e8;
+  --hero-muted: #b9c4d6;
+  --hero-accent: #f2a65a;
+
   --nav-h: 4.5rem;
 }
 
@@ -132,6 +142,12 @@
   --inverse: #0b0a0e;
   --inverse-foreground: #ecebe7;
   --inverse-muted: #a19ea8;
+
+  /* Evening: the same navy a step deeper, still clearly blue rather than black. */
+  --hero: #12233f;
+  --hero-foreground: #f2eee6;
+  --hero-muted: #b3bed0;
+  --hero-accent: #f2a65a;
 }
 
 @layer base {
@@ -167,6 +183,32 @@
   &:hover,
   &:focus-visible {
     background-size: 100% 1px;
+  }
+}
+
+/* Entrance used by the hero: transform and opacity only, so it stays on the compositor.
+   --rise sets the distance; delay with delay-*. */
+@theme {
+  --animate-rise: rise 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translate3d(0, var(--rise, 12px), 0);
+    }
+  }
+}
+
+@keyframes hero-word-in {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+/* The swoosh under "Pet" is written left to right: its mask path (pathLength="1") draws along the curve. */
+@keyframes hero-draw {
+  from {
+    stroke-dashoffset: 1;
   }
 }
 

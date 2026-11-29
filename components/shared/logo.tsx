@@ -7,7 +7,7 @@ export function Logo({ className }: { className?: string }) {
     <Link
       href="/"
       className={cn(
-        "inline-flex min-h-11 items-center gap-2.5 rounded-lg font-heading text-xl font-semibold tracking-[-0.02em]",
+        "inline-flex min-h-11 items-center gap-2 rounded-lg font-heading text-2xl font-semibold tracking-[-0.02em]",
         className,
       )}
     >

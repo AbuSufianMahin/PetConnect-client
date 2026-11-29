@@ -31,10 +31,7 @@ const chapters = [
   },
 ];
 
-// The photograph settles from this zoom as it is uncovered.
-const ZOOM = 1.06;
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
-const easeOut = (u: number) => 1 - (1 - u) ** 3;
 const pad = (v: number) => String(v).padStart(2, "0");
 
 // Live at every screen size whenever motion is allowed. Under reduced motion the chapters stand
@@ -76,21 +73,27 @@ function MissionHead({ live = false }: { live?: boolean }) {
 }
 
 export function Mission() {
-  const live = useMotionAllowed();
+  // The server renders the live version too, so the page doesn't swap layouts (and fetch every photo
+  // a second time) on hydration. Only reduced-motion visitors switch, to the at-rest grid.
+  const live = useMotionAllowed(true);
 
   return live ? <MissionLive /> : <MissionAtRest />;
 }
 
 /*
-  Photo chapters: the section is three screens tall and its frame sticks under the navbar. As the page
-  scrolls, each next photograph is uncovered over the last from its foot up, settling from a slight
-  zoom, and the panel switches to its chapter half way through the wipe. The wipe follows the scrollbar
-  (it runs back on the way up) and takes under half of a chapter's share, so each photograph then holds.
+  Photo chapters: the section is three screens tall and its frame sticks under the navbar. Scrolling
+  only picks the chapter in hand; each change then plays as a timed transition, so the motion is the
+  same smooth glide with a mouse wheel's steps, a trackpad or a scrollbar drag, and runs back on the
+  way up. The next photograph is uncovered over the last from its foot up while settling from a
+  slight zoom.
+
+  The wipe is two opposite translates (the clipping box slides up, the photo inside slides down by the
+  same amount, so it stays put), which the compositor runs without repainting the photo. Scroll work
+  only runs while the section is near, and only sets state when the chapter changes.
 */
 function MissionLive() {
   const sectionRef = useRef<HTMLElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
-  const picRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [active, setActive] = useState(0);
   const n = chapters.length;
 
@@ -100,38 +103,42 @@ function MissionLive() {
     if (!section || !frame) return;
 
     let raf = 0;
-    let current = 0;
-    const draw = () => {
+    const read = () => {
       raf = 0;
       const s = section.getBoundingClientRect();
       const f = frame.getBoundingClientRect();
-      // 0 when the frame first sticks, 1 when it lets go.
+      // 0 when the frame first sticks, 1 when it lets go. Chapter k takes over a little before k/n,
+      // so the last one holds for the longest stretch.
       const p = clamp((f.top - s.top) / (s.height - f.height));
-      const seg = 1 / n;
-      let k = 0;
-      picRefs.current.forEach((pic, i) => {
-        if (!pic) return;
-        const u = i === 0 ? 1 : clamp((p - (i - 0.25) * seg) / (0.45 * seg));
-        const e = easeOut(u);
-        pic.style.setProperty("--c", `${((1 - e) * 100).toFixed(2)}%`);
-        pic.style.setProperty("--z", (ZOOM - (ZOOM - 1) * e).toFixed(4));
-        if (u >= 0.5) k = i;
-      });
-      if (k !== current) {
-        current = k;
-        setActive(k);
-      }
+      setActive(Math.min(n - 1, Math.floor(p * n + 0.15)));
     };
     const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(draw);
+      if (!raf) raf = requestAnimationFrame(read);
     };
 
-    draw();
-    addEventListener("scroll", onScroll, { passive: true });
-    addEventListener("resize", onScroll);
+    let listening = false;
+    const listen = (on: boolean) => {
+      if (on === listening) return;
+      listening = on;
+      if (on) {
+        addEventListener("scroll", onScroll, { passive: true });
+        addEventListener("resize", onScroll);
+        read();
+      } else {
+        removeEventListener("scroll", onScroll);
+        removeEventListener("resize", onScroll);
+      }
+    };
+    // Only follow the scroll while the section is within a screen of the viewport.
+    const io = new IntersectionObserver(([entry]) => listen(entry.isIntersecting), {
+      rootMargin: "100% 0px",
+    });
+    io.observe(section);
+    read();
+
     return () => {
-      removeEventListener("scroll", onScroll);
-      removeEventListener("resize", onScroll);
+      io.disconnect();
+      listen(false);
       cancelAnimationFrame(raf);
     };
   }, [n]);
@@ -151,41 +158,91 @@ function MissionLive() {
         <Container className="grid h-full grid-rows-[auto_minmax(0,1fr)] gap-6 pt-8 pb-8 sm:gap-8 sm:pt-12 sm:pb-12 max-lg:[@media(max-height:43.75rem)]:gap-3 max-lg:[@media(max-height:43.75rem)]:pt-4">
           <MissionHead live />
 
-          {/* The panel never covers the subject below xl: on a phone it sits under the photograph, on md and
-              lg beside it (so the photograph keeps the frame's full height); from xl up it lies on it. */}
-          <div className="grid min-h-0 grid-rows-[minmax(0,1fr)_auto] gap-3 sm:gap-4 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:grid-rows-1 md:gap-6 xl:relative xl:block">
-            <div className="relative min-h-0 overflow-clip rounded-[1.75rem] bg-muted sm:rounded-[2rem] xl:absolute xl:inset-0">
-              {chapters.map((c, i) => (
-                <div
-                  key={c.src}
-                  ref={(el) => {
-                    picRefs.current[i] = el;
-                  }}
-                  className="absolute inset-0 overflow-clip will-change-[clip-path]"
-                  style={
-                    {
-                      "--c": i === 0 ? "0%" : "100%",
-                      "--z": i === 0 ? 1 : ZOOM,
-                      clipPath: "inset(var(--c) 0 0 0)",
-                    } as React.CSSProperties
-                  }
-                >
-                  <Image
-                    src={c.src}
-                    alt={c.alt}
-                    fill
-                    sizes="(min-width: 1536px) 1440px, (min-width: 1280px) calc(100vw - 6rem), (min-width: 768px) 60vw, calc(100vw - 1.5rem)"
-                    className="origin-bottom object-cover will-change-transform"
-                    style={{
-                      objectPosition: c.position,
-                      transform: "scale(var(--z))",
-                    }}
-                  />
-                </div>
-              ))}
+          {/* The panel never covers the photograph: on a phone it sits under it, from md up beside it
+              (so the photograph keeps the frame's full height). */}
+          <div className="grid min-h-0 grid-rows-[minmax(0,1fr)_auto] gap-3 sm:gap-4 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:grid-rows-1 md:gap-6">
+            <div className="relative min-h-0 overflow-clip rounded-[1.75rem] bg-muted sm:rounded-[2rem]">
+              {chapters.map((c, i) => {
+                const shown = i <= active;
+                const wipe =
+                  i > 0 &&
+                  "transition-transform duration-900 ease-[cubic-bezier(0.76,0,0.24,1)] will-change-transform";
+                return (
+                  <div
+                    key={c.src}
+                    className={cn(
+                      "absolute inset-0 overflow-clip",
+                      wipe,
+                      i > 0 && (shown ? "translate-y-0" : "translate-y-full"),
+                    )}
+                  >
+                    <div
+                      className={cn(
+                        "absolute inset-0",
+                        wipe,
+                        i > 0 && (shown ? "translate-y-0" : "-translate-y-full"),
+                      )}
+                    >
+                      <Image
+                        src={c.src}
+                        alt={c.alt}
+                        fill
+                        sizes="(min-width: 1536px) 880px, (min-width: 768px) 60vw, calc(100vw - 1.5rem)"
+                        className={cn(
+                          "origin-bottom object-cover",
+                          i > 0 &&
+                            "transition-transform duration-1400 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                          i > 0 && (shown ? "scale-100" : "scale-[1.08]"),
+                        )}
+                        style={{ objectPosition: c.position }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
             </div>
 
-            <div className="relative z-10 grid content-start gap-3 rounded-2xl border border-border bg-card p-5 text-card-foreground sm:gap-4 sm:p-6 md:self-end md:p-8 xl:absolute xl:bottom-5 xl:left-5 xl:w-[min(27.5rem,calc(100%-2.5rem))] xl:border-0 xl:bg-background xl:p-6 xl:text-foreground xl:shadow-lg xl:dark:shadow-black/40 max-md:[@media(max-height:43.75rem)]:gap-2 max-md:[@media(max-height:43.75rem)]:p-4">
+            {/* From xl the column holds every chapter as its own card, stacked: the cards up to the photo
+                in hand show fully (the one in hand marked), the next one faintly, the rest not yet. */}
+            <ol className="hidden min-h-0 flex-col gap-4 xl:flex">
+              {chapters.map((c, i) => (
+                <li
+                  key={c.title}
+                  className={cn(
+                    "flex flex-1 flex-col justify-between gap-4 rounded-2xl border bg-card p-6 text-card-foreground transition-[opacity,translate,border-color,box-shadow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                    i === active
+                      ? "border-primary/35 shadow-md dark:shadow-black/30"
+                      : "border-border",
+                    i <= active
+                      ? "translate-y-0 opacity-100"
+                      : i === active + 1
+                        ? "translate-y-0 opacity-35"
+                        : "translate-y-4 opacity-0",
+                  )}
+                >
+                  <p
+                    aria-hidden
+                    className={cn(
+                      "text-sm font-medium tracking-[0.02em] tabular-nums transition-colors duration-700",
+                      i === active ? "text-primary" : "text-muted-foreground",
+                    )}
+                  >
+                    {pad(i + 1)}
+                  </p>
+                  <div>
+                    <h3 className="text-2xl leading-[1.15] font-normal tracking-[-0.02em]">
+                      {c.title}
+                    </h3>
+                    <p className="mt-2 text-pretty text-muted-foreground">
+                      {c.text}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            {/* Below xl, one panel shows the chapter in hand. */}
+            <div className="relative z-10 grid content-start gap-3 rounded-2xl border border-border bg-card p-5 text-card-foreground sm:gap-4 sm:p-6 md:self-end md:p-8 xl:hidden max-md:[@media(max-height:43.75rem)]:gap-2 max-md:[@media(max-height:43.75rem)]:p-4">
               <p
                 aria-hidden
                 className="text-sm font-medium tracking-[0.02em] text-muted-foreground tabular-nums"
@@ -201,7 +258,7 @@ function MissionLive() {
                     className={cn(
                       "[grid-area:1/1] transition-[opacity,translate]",
                       i === active
-                        ? "translate-y-0 opacity-100 delay-[60ms] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                        ? "translate-y-0 opacity-100 delay-150 duration-600 ease-[cubic-bezier(0.22,1,0.36,1)]"
                         : "pointer-events-none translate-y-2 opacity-0 duration-200 ease-out",
                     )}
                   >
@@ -221,6 +278,7 @@ function MissionLive() {
     </section>
   );
 }
+
 
 function MissionAtRest() {
   return (

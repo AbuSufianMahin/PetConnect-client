@@ -9,10 +9,22 @@ const words = ["Cat", "Dog", "Rabbit", "Fish", "Pet"];
 const last = words.length - 1;
 const swoosh = "M4 13 C 48 5, 128 2, 196 8";
 
+// On the first load, Cat is on screen from the server render, before this timer starts at hydration,
+// so its hold counts from page load and ends ~1.6s in (or right after hydration, if that is later).
+// Later mounts (client navigation back to home) start fresh and hold Cat for the full 1.6s.
+let firstMount = true;
+function catHold() {
+  if (!firstMount) return 1600;
+  firstMount = false;
+  return Math.min(1600, Math.max(250, 1600 - performance.now()));
+}
+
 export function HeroWord() {
   const [step, setStep] = useState(0);
   const [width, setWidth] = useState<number>();
   const measureRef = useRef<HTMLSpanElement>(null);
+  // Worked out once, so Strict Mode's second effect run in dev doesn't count as a later mount.
+  const holdRef = useRef<number>(undefined);
   const done = step === last;
 
   useEffect(() => {
@@ -35,7 +47,7 @@ export function HeroWord() {
         setWidth(el?.offsetWidth);
         setStep(step + 1);
       },
-      step === 0 ? 1600 : 700,
+      step === 0 ? (holdRef.current ??= catHold()) : 700,
     );
     return () => clearTimeout(t);
   }, [step, done]);

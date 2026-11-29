@@ -9,8 +9,11 @@ const pad = (n: number) => String(n).padStart(2, "0");
 const listClass =
   "gap-2.5 overflow-visible rounded-none border-0 **:data-[slot=accordion-content]:px-5 sm:**:data-[slot=accordion-content]:px-6";
 // An open answer's box and text. The hidden answers that size the reserve use the same two, so they wrap alike.
-const answerBox = "pb-5 pl-11";
-const answerText = "max-w-2xl text-[0.9375rem] leading-6 text-pretty text-muted-foreground sm:text-base";
+// Below md the answer drops the indent under the number and sets tighter, so it wraps to fewer lines and the
+// reserve it sizes stays small on a phone.
+const answerBox = "pb-4 md:pb-5 md:pl-11";
+const answerText =
+  "max-w-2xl text-[0.9375rem] leading-[1.375rem] text-pretty text-muted-foreground sm:text-base md:leading-6";
 
 function Questions({ items }: { items: Faq[] }) {
   return items.map(({ q, a }, i) => (

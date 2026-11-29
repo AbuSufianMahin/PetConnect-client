@@ -76,7 +76,7 @@ function FaqPicture() {
 
 export function FAQ() {
   return (
-    <section aria-labelledby="faq-title" className="pt-10 pb-8 sm:pt-16 sm:pb-12 lg:pt-20">
+    <section aria-labelledby="faq-title" className="pt-10 sm:pt-16 lg:pt-20 xl:pb-12">
       <Container>
         <div className="grid gap-x-8 gap-y-3 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">

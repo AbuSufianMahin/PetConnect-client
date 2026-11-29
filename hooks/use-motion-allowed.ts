@@ -12,7 +12,11 @@ function subscribe(onChange: () => void) {
 
 const getSnapshot = () => !matchMedia(reducedQuery).matches;
 
-/** True once on the client when the viewer hasn't asked for reduced motion. False on the server. */
-export function useMotionAllowed() {
-  return useSyncExternalStore(subscribe, getSnapshot, () => false);
+/**
+ * True on the client when the viewer hasn't asked for reduced motion. On the server it returns
+ * `serverDefault` (false unless given): pass true where the moving version is the one to render first,
+ * so most visitors don't get one layout from the server and another after hydration.
+ */
+export function useMotionAllowed(serverDefault = false) {
+  return useSyncExternalStore(subscribe, getSnapshot, () => serverDefault);
 }

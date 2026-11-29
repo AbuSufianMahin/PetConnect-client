@@ -52,84 +52,86 @@
 }
 
 :root {
-  /* Palette "teal on paper" (taste deal): off-white ground, one teal ink and action, matching the heart-and-paw logo. */
-  --background: #f7f9f8;
-  --foreground: #06525c;
+  /* Palette "ink on paper": neutral warm paper and near-black ink; a deep blue-violet ink is the one accent,
+     used only for the main action, focus and the footer band. Greys stay neutral so the accent reads. */
+  --background: #f7f6f3;
+  --foreground: #18161d;
   --card: #ffffff;
-  --card-foreground: #06525c;
+  --card-foreground: #18161d;
   --popover: #ffffff;
-  --popover-foreground: #06525c;
-  --primary: #06525c;
-  --primary-foreground: #f7f9f8;
-  --secondary: #ebf0ee;
-  --secondary-foreground: #06525c;
-  --muted: #ebf0ee;
-  --muted-foreground: #2f737d;
-  --accent: #ebf0ee;
-  --accent-foreground: #06525c;
+  --popover-foreground: #18161d;
+  --primary: #3f3474;
+  --primary-foreground: #f7f6f3;
+  --secondary: #ecebe7;
+  --secondary-foreground: #18161d;
+  --muted: #ecebe7;
+  --muted-foreground: #67646d;
+  --accent: #ecebe7;
+  --accent-foreground: #18161d;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: color-mix(in oklab, #06525c 14%, transparent);
-  --input: color-mix(in oklab, #06525c 22%, transparent);
-  --ring: #06525c;
-  --chart-1: #9fd3d8;
-  --chart-2: #4fa6ae;
-  --chart-3: #1f7c86;
-  --chart-4: #06525c;
-  --chart-5: #033a41;
+  --border: color-mix(in oklab, #18161d 11%, transparent);
+  --input: color-mix(in oklab, #18161d 18%, transparent);
+  --ring: #3f3474;
+  --chart-1: #3f3474;
+  --chart-2: #6f62a8;
+  --chart-3: #a79ed0;
+  --chart-4: #c9c4b8;
+  --chart-5: #67646d;
   --radius: 0.5rem;
-  --sidebar: #ebf0ee;
-  --sidebar-foreground: #06525c;
-  --sidebar-primary: #06525c;
-  --sidebar-primary-foreground: #f7f9f8;
-  --sidebar-accent: #dfe8e5;
-  --sidebar-accent-foreground: #06525c;
-  --sidebar-border: color-mix(in oklab, #06525c 14%, transparent);
-  --sidebar-ring: #06525c;
+  --sidebar: #ecebe7;
+  --sidebar-foreground: #18161d;
+  --sidebar-primary: #3f3474;
+  --sidebar-primary-foreground: #f7f6f3;
+  --sidebar-accent: #e3e1dc;
+  --sidebar-accent-foreground: #18161d;
+  --sidebar-border: color-mix(in oklab, #18161d 11%, transparent);
+  --sidebar-ring: #3f3474;
 
-  /* Inverse ground: the footer. */
-  --inverse: #06525c;
-  --inverse-foreground: #f7f9f8;
-  --inverse-muted: #c1d0d2;
+  /* Inverse ground: the footer, the one brand band in deep ink. */
+  --inverse: #221c3a;
+  --inverse-foreground: #f7f6f3;
+  --inverse-muted: #aaa4c0;
 
   --nav-h: 4.5rem;
 }
 
 .dark {
-  --background: #0b1d20;
-  --foreground: #e4efed;
-  --card: #10282c;
-  --card-foreground: #e4efed;
-  --popover: #10282c;
-  --popover-foreground: #e4efed;
-  --primary: #8fd3d9;
-  --primary-foreground: #04282d;
-  --secondary: #133034;
-  --secondary-foreground: #e4efed;
-  --muted: #133034;
-  --muted-foreground: #a3bfc2;
-  --accent: #133034;
-  --accent-foreground: #e4efed;
+  /* Evening grade: neutral near-black, the accent lifts to a soft lilac-blue. */
+  --background: #121115;
+  --foreground: #ecebe7;
+  --card: #1a191e;
+  --card-foreground: #ecebe7;
+  --popover: #1a191e;
+  --popover-foreground: #ecebe7;
+  --primary: #b9b0e6;
+  --primary-foreground: #121115;
+  --secondary: #24232a;
+  --secondary-foreground: #ecebe7;
+  --muted: #24232a;
+  --muted-foreground: #a19ea8;
+  --accent: #24232a;
+  --accent-foreground: #ecebe7;
   --destructive: oklch(0.704 0.191 22.216);
-  --border: color-mix(in oklab, #e4efed 13%, transparent);
-  --input: color-mix(in oklab, #e4efed 18%, transparent);
-  --ring: #8fd3d9;
-  --chart-1: #c6eaec;
-  --chart-2: #8fd3d9;
-  --chart-3: #4fa6ae;
-  --chart-4: #1f7c86;
-  --chart-5: #06525c;
-  --sidebar: #10282c;
-  --sidebar-foreground: #e4efed;
-  --sidebar-primary: #8fd3d9;
-  --sidebar-primary-foreground: #04282d;
-  --sidebar-accent: #133034;
-  --sidebar-accent-foreground: #e4efed;
-  --sidebar-border: color-mix(in oklab, #e4efed 13%, transparent);
-  --sidebar-ring: #8fd3d9;
+  --border: color-mix(in oklab, #ecebe7 11%, transparent);
+  --input: color-mix(in oklab, #ecebe7 17%, transparent);
+  --ring: #b9b0e6;
+  --chart-1: #b9b0e6;
+  --chart-2: #8a7fc6;
+  --chart-3: #5a4e96;
+  --chart-4: #c9c4b8;
+  --chart-5: #a19ea8;
+  --sidebar: #1a191e;
+  --sidebar-foreground: #ecebe7;
+  --sidebar-primary: #b9b0e6;
+  --sidebar-primary-foreground: #121115;
+  --sidebar-accent: #24232a;
+  --sidebar-accent-foreground: #ecebe7;
+  --sidebar-border: color-mix(in oklab, #ecebe7 11%, transparent);
+  --sidebar-ring: #b9b0e6;
 
-  --inverse: #071518;
-  --inverse-foreground: #e4efed;
-  --inverse-muted: #a3bfc2;
+  --inverse: #0b0a0e;
+  --inverse-foreground: #ecebe7;
+  --inverse-muted: #a19ea8;
 }
 
 @layer base {
@@ -142,6 +144,9 @@
   html {
     @apply font-sans;
     scroll-padding-top: calc(var(--nav-h) + 1rem);
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 22%, transparent);
   }
   :focus-visible {
     outline: 2px solid var(--ring);

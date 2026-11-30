@@ -1,5 +1,3 @@
-export type Contributor = { name: string; photoURL?: string; totalAmount: number };
-
 /*
   Three tiers, so rank reads before any number does:
   1st is a tall feature card, 2nd and 3rd are medium cards, 4th and 5th are compact rows.

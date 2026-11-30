@@ -8,8 +8,8 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useAuth } from "@/hooks/use-auth";
 import { cn } from "@/lib/utils";
-import { inkOutline } from "./ink";
-import { UserAvatar } from "./user-avatar";
+import { inkOutline } from "../ink";
+import { UserAvatar } from "../account/user-avatar";
 import {
   adoptLinks,
   browseCampaigns,
@@ -17,7 +17,7 @@ import {
   navWords,
   petKinds,
   rehomeLinks,
-} from "./nav-data";
+} from "../nav-data";
 import { SheetGroup } from "./sheet-group";
 import { SheetLinks } from "./sheet-links";
 

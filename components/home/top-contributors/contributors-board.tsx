@@ -1,6 +1,7 @@
 import { cacheLife } from "next/cache";
-import { API_URL } from "@/lib/api";
-import { type Contributor, boardGridClass, slotClass } from "./board-layout";
+import { axiosPublic } from "@/lib/api";
+import type { Contributor } from "@/types/campaign";
+import { boardGridClass, slotClass } from "./board-layout";
 import { ContributorCard } from "./contributor-card";
 import { OpenSpot } from "./open-spot";
 
@@ -9,9 +10,9 @@ import { OpenSpot } from "./open-spot";
 async function getTopContributors(): Promise<Contributor[] | null> {
   "use cache";
   try {
-    const res = await fetch(`${API_URL}/top-contributors`);
-    if (!res.ok) throw new Error(String(res.status));
-    const rows: { name?: string; photoURL?: string; totalAmount: number }[] = await res.json();
+    const { data: rows } = await axiosPublic.get<{ name?: string; photoURL?: string; totalAmount: number }[]>(
+      "/top-contributors",
+    );
     cacheLife("hours");
     return rows.slice(0, 5).map((r) => ({
       name: r.name?.trim() || "Anonymous donor",

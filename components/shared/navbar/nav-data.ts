@@ -42,7 +42,7 @@ export const petKinds: { name: string; href: string; icon: LucideIcon; tint: str
   { name: "Dogs", href: "/pet-listing?category=Dog", icon: Dog, tint: "#e0674f" },
   { name: "Rabbits", href: "/pet-listing?category=Rabbit", icon: Rabbit, tint: "#5f9a54" },
   { name: "Fish", href: "/pet-listing?category=Fish", icon: Fish, tint: "#3a8cc4" },
-  { name: "Other pets", href: "/pet-listing?category=Others", icon: PawPrint, tint: "#a07f52" },
+  { name: "Other pets", href: "/pet-listing?category=Other", icon: PawPrint, tint: "#a07f52" },
 ];
 
 export type NavLinkItem = { name: string; text: string; href: string; icon: LucideIcon };

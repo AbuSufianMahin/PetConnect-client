@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { NavigationMenuLink } from "@/components/ui/navigation-menu";
 import { cn } from "@/lib/utils";
-import type { NavLinkItem } from "./nav-data";
+import type { NavLinkItem } from "../nav-data";
 
 // A panel link with its icon on the home band colour for its topic; the line under the name is optional.
 export function PanelLink({ link, tile, described = true }: { link: NavLinkItem; tile: string; described?: boolean }) {

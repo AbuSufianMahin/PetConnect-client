@@ -12,17 +12,12 @@ import {
 } from "lucide-react";
 import { petKinds } from "@/components/shared/navbar/nav-data";
 import { axiosPublic } from "@/lib/api";
+import type { Pet } from "@/types/pet";
 import { ExpandablePetGrid } from "./expandable-pet-grid";
 import { Perforation } from "./perforation";
 
-type Pet = {
-  _id: string;
-  petName: string;
-  petAge: string;
-  petCategory: string;
-  petLocation: string;
-  photoURL: string;
-};
+// The fields /recent-pets returns.
+type RecentPet = Pick<Pet, "_id" | "petName" | "petAge" | "petCategory" | "petLocation" | "photoURL" | "createdAt">;
 
 // One across on phones, two from sm, four from lg: eight pets fill two rows on desktop.
 // Shared with the loading skeleton so both lay out the same.
@@ -30,10 +25,10 @@ export const petGridClass =
   "mt-8 grid grid-cols-1 gap-4 sm:mt-14 sm:grid-cols-2 sm:gap-5 lg:mt-16 lg:grid-cols-4 lg:gap-6";
 
 // Up to eight pets still waiting for a home, newest first.
-async function getRecentPets(): Promise<Pet[] | null> {
+async function getRecentPets(): Promise<RecentPet[] | null> {
   "use cache";
   try {
-    const { data } = await axiosPublic.get<Pet[]>("/recent-pets");
+    const { data } = await axiosPublic.get<RecentPet[]>("/recent-pets");
     cacheLife("minutes");
     return data;
   } catch {

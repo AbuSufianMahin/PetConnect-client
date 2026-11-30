@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { NavigationMenuLink } from "@/components/ui/navigation-menu";
 import { LoginNote } from "./login-note";
 import { MemberOnly } from "./member-only";
-import { adoptLinks, petKinds, rehomeLinks } from "./nav-data";
+import { adoptLinks, petKinds, rehomeLinks } from "../nav-data";
 import { PanelLink } from "./panel-link";
 
 const groupTitleClass = "px-3 pt-2 pb-1.5 text-[0.6875rem] font-semibold tracking-[0.08em] text-muted-foreground uppercase";

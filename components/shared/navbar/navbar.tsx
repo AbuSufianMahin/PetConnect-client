@@ -3,10 +3,10 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Container } from "../container";
 import { Logo } from "../logo";
-import { DesktopNav } from "./desktop-nav";
+import { DesktopNav } from "./desktop/desktop-nav";
 import { inkOutline } from "./ink";
-import { MobileMenu } from "./mobile-menu";
-import { NavAccount } from "./nav-account";
+import { MobileMenu } from "./mobile/mobile-menu";
+import { NavAccount } from "./account/nav-account";
 
 const toggleClass = buttonVariants({ variant: "outline", size: "icon-lg" });
 

@@ -11,7 +11,7 @@ import {
 import { cn } from "@/lib/utils";
 import { CampaignsPanel } from "./campaigns-panel";
 import { Current } from "./current";
-import { navWords } from "./nav-data";
+import { navWords } from "../nav-data";
 import { PetsPanel } from "./pets-panel";
 
 // On the ink bar a link brightens on hover or while its panel is open; the current page's link keeps a tint.

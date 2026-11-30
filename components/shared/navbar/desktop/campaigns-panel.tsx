@@ -1,6 +1,6 @@
 import { LoginNote } from "./login-note";
 import { MemberOnly } from "./member-only";
-import { browseCampaigns, campaignMemberLinks } from "./nav-data";
+import { browseCampaigns, campaignMemberLinks } from "../nav-data";
 import { PanelLink } from "./panel-link";
 
 // Browsing is open to everyone; giving history and running a campaign need an account.

@@ -1,7 +1,8 @@
 import { Crown } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
-import { type Contributor, pad, tierOf } from "./board-layout";
+import type { Contributor } from "@/types/campaign";
+import { pad, tierOf } from "./board-layout";
 
 const usd = new Intl.NumberFormat("en-US", {
   style: "currency",

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
-import type { NavLinkItem } from "./nav-data";
+import type { NavLinkItem } from "../nav-data";
 
 export function SheetLinks({ links, tile, onNavigate }: { links: NavLinkItem[]; tile: string; onNavigate: () => void }) {
   return (

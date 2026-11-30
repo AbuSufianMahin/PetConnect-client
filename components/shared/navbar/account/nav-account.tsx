@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/hooks/use-auth";
 import { cn } from "@/lib/utils";
-import { inkGhost, inkSolid } from "./ink";
+import { inkGhost, inkSolid } from "../ink";
 import { UserAvatar } from "./user-avatar";
 
 // The bar's right end: the account menu when signed in, otherwise Log in and Create account.

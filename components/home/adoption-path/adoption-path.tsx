@@ -1,12 +1,16 @@
 import { Footprints, House } from "lucide-react";
 import { Container } from "@/components/shared/container";
-import { AdoptionTrail, type Stop } from "./adoption-trail";
-import { DecidePreview, FindPreview, HomePreview, RequestPreview, StoryPreview } from "./stop-previews";
+import { AdoptionTrail, type Step } from "./adoption-trail";
+import { DecidePreview } from "./decide-preview";
+import { FindPreview } from "./find-preview";
+import { HomePreview } from "./home-preview";
+import { RequestPreview } from "./request-preview";
+import { StoryPreview } from "./story-preview";
 
 // Every claim here matches what the app does: only unadopted pets are listed, a request asks for a phone
 // number and address and marks the pet as requested, the owner accepts or rejects it from the dashboard,
 // and the adopter can cancel it from theirs.
-const stops: Stop[] = [
+const steps: Step[] = [
   {
     title: "Find a pet",
     text: "Browse by kind or search by name. The listing only shows pets that are still waiting for a home.",
@@ -35,7 +39,7 @@ const stops: Stop[] = [
   },
 ];
 
-// Server-rendered: only the trail and the stops' lit state run on the client.
+// Server-rendered: only the trail and the steps' lit state run on the client.
 export function AdoptionPath() {
   return (
     <section aria-labelledby="adoption-path-title" className="pt-10 pb-8 sm:pt-16 sm:pb-12 lg:pt-20">
@@ -51,7 +55,7 @@ export function AdoptionPath() {
               id="adoption-path-title"
               className="mt-2 text-[clamp(1.625rem,6vw,3rem)] leading-[1.05] sm:mt-3 font-normal tracking-[-0.03em] text-balance lg:text-6xl"
             >
-              Five stops from a listing to home
+              Five steps from a listing to home
             </h2>
           </div>
           <p className="max-w-xl text-[0.9375rem] text-pretty text-muted-foreground sm:text-lg lg:col-span-5">
@@ -60,7 +64,7 @@ export function AdoptionPath() {
           </p>
         </div>
 
-        <AdoptionTrail stops={stops} />
+        <AdoptionTrail steps={steps} />
       </Container>
     </section>
   );

@@ -11,7 +11,6 @@ import { cn } from "@/lib/utils";
 import { inkOutline } from "./ink";
 import { UserAvatar } from "./nav-account";
 import {
-  type NavLinkItem,
   adoptLinks,
   browseCampaigns,
   campaignMemberLinks,
@@ -19,32 +18,8 @@ import {
   petKinds,
   rehomeLinks,
 } from "./nav-data";
-
-function SheetGroup({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <div className="mt-6">
-      <p className="mb-1 text-[0.6875rem] font-semibold tracking-[0.08em] text-muted-foreground uppercase">{title}</p>
-      {children}
-    </div>
-  );
-}
-
-function SheetLinks({ links, tile, onNavigate }: { links: NavLinkItem[]; tile: string; onNavigate: () => void }) {
-  return (
-    <ul>
-      {links.map(({ name, href, icon: Icon }) => (
-        <li key={href}>
-          <Link href={href} onClick={onNavigate} className="flex h-12 items-center gap-3 font-medium">
-            <span className={cn("grid size-8 shrink-0 place-items-center rounded-lg", tile)}>
-              <Icon aria-hidden className="size-4" />
-            </span>
-            {name}
-          </Link>
-        </li>
-      ))}
-    </ul>
-  );
-}
+import { SheetGroup } from "./sheet-group";
+import { SheetLinks } from "./sheet-links";
 
 // Phones and tablets: the same groups as the desktop panels, with the account links only once signed in.
 export function MobileMenu({ toggleClass }: { toggleClass: string }) {

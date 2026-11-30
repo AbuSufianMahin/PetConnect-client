@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useMotionAllowed } from "@/hooks/use-motion-allowed";
 import { cn } from "@/lib/utils";
 
-export type Stop = {
+export type Step = {
   title: string;
   text: string;
   /** The picture of the screen this step happens on. Rendered on the server and passed in. */
@@ -16,12 +16,12 @@ export type Stop = {
 // Trail geometry, in CSS pixels.
 const STRIDE = 38; // distance along the trail between prints
 const GAIT = 8; // how far each print sits left or right of the line
-const CLEAR = 34; // no prints this close to a stop's centre
-const SAMPLES = 64; // curve samples between two stops
+const CLEAR = 34; // no prints this close to a step's centre
+const SAMPLES = 64; // curve samples between two steps
 
 type Point = { x: number; y: number };
 type Print = Point & { a: number };
-type Trail = { w: number; h: number; prints: Print[]; stops: number[] };
+type Trail = { w: number; h: number; prints: Print[]; steps: number[] };
 
 const cubic = (p0: number, p1: number, p2: number, p3: number, t: number) => {
   const u = 1 - t;
@@ -29,8 +29,8 @@ const cubic = (p0: number, p1: number, p2: number, p3: number, t: number) => {
 };
 
 /*
-  Lays a trail of paw prints through the stops' centres: a cubic between each pair that leaves and
-  arrives vertically, so it sways from one stop to the next and only ever runs downwards. The curve is
+  Lays a trail of paw prints through the steps' centres: a cubic between each pair that leaves and
+  arrives vertically, so it sways from one step to the next and only ever runs downwards. The curve is
   sampled, then prints are stamped at an even stride, stepping left and right of the line and turned
   to face along it.
 */
@@ -78,17 +78,17 @@ function layTrail(wrap: HTMLElement, marks: HTMLElement[]): Trail {
     walked += len;
   }
 
-  return { w: box.width, h: box.height, prints, stops: pts.map((c) => c.y) };
+  return { w: box.width, h: box.height, prints, steps: pts.map((c) => c.y) };
 }
 
-export function AdoptionTrail({ stops }: { stops: Stop[] }) {
+export function AdoptionTrail({ steps }: { steps: Step[] }) {
   const live = useMotionAllowed();
   const wrapRef = useRef<HTMLDivElement>(null);
   const markRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const printRefs = useRef<(SVGUseElement | null)[]>([]);
   const [trail, setTrail] = useState<Trail | null>(null);
-  // How many stops the walk has reached. Every stop is shown until the walk first runs.
-  const [reached, setReached] = useState(stops.length);
+  // How many steps the walk has reached. Every step is shown until the walk first runs.
+  const [reached, setReached] = useState(steps.length);
 
   useLayoutEffect(() => {
     const wrap = wrapRef.current;
@@ -120,7 +120,7 @@ export function AdoptionTrail({ stops }: { stops: Stop[] }) {
       trail.prints.forEach((p, i) => {
         printRefs.current[i]?.toggleAttribute("data-on", p.y <= tip);
       });
-      setReached(trail.stops.filter((y) => y <= tip).length);
+      setReached(trail.steps.filter((y) => y <= tip).length);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(draw);
@@ -136,8 +136,8 @@ export function AdoptionTrail({ stops }: { stops: Stop[] }) {
     };
   }, [live, trail]);
 
-  // Under reduced motion every stop stays shown, even if the walk had run before it was switched on.
-  const shown = live ? reached : stops.length;
+  // Under reduced motion every step stays shown, even if the walk had run before it was switched on.
+  const shown = live ? reached : steps.length;
 
   return (
     <div ref={wrapRef} className="relative mt-8 sm:mt-14 lg:mt-16">
@@ -169,10 +169,10 @@ export function AdoptionTrail({ stops }: { stops: Stop[] }) {
         </svg>
       )}
 
-      {/* From lg the stops stand in two staggered columns either side of the trail: each spans two
+      {/* From lg the steps stand in two staggered columns either side of the trail: each spans two
           half rows, and the next starts half way down it on the other side, so no side sits empty. */}
       <ol className="relative grid gap-y-7 sm:gap-y-12 lg:grid-cols-[minmax(0,1fr)_8rem_8rem_minmax(0,1fr)] lg:gap-y-4">
-        {stops.map((s, i) => {
+        {steps.map((s, i) => {
           const on = i < shown;
           const right = i % 2 === 1;
           return (
@@ -216,7 +216,7 @@ export function AdoptionTrail({ stops }: { stops: Stop[] }) {
               >
                 <div>
                   <p className="text-xs font-medium text-primary tabular-nums sm:text-sm">
-                    Step {i + 1} <span className="text-muted-foreground">of {stops.length}</span>
+                    Step {i + 1} <span className="text-muted-foreground">of {steps.length}</span>
                   </p>
                   <h3 className="mt-1 text-xl leading-[1.15] font-normal tracking-[-0.02em] sm:text-2xl xl:text-[1.75rem]">
                     {s.title}

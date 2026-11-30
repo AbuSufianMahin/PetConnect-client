@@ -2,7 +2,14 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { cacheLife } from "next/cache";
-import { ArrowRight, Bird, Cake, MapPin, PawPrint, type LucideIcon } from "lucide-react";
+import {
+  ArrowRight,
+  Bird,
+  Cake,
+  MapPin,
+  PawPrint,
+  type LucideIcon,
+} from "lucide-react";
 import { petKinds } from "@/components/shared/navbar/nav-data";
 import { axiosPublic } from "@/lib/api";
 import { ExpandablePetGrid } from "./expandable-pet-grid";
@@ -52,6 +59,7 @@ function formatAge(raw: string) {
 // The icon and tint each kind wears in the hero's category tiles. Birds get their own icon on the
 // "Other" tint; anything else falls back to the paw.
 const other = petKinds[petKinds.length - 1];
+
 function kindOf(category: string): { icon: LucideIcon; tint: string } {
   const kind = petKinds.find((k) => k.href.endsWith(`category=${category}`));
   if (kind) return kind;
@@ -64,7 +72,8 @@ export async function RecentPetsList() {
   if (!pets) {
     return (
       <p className="mt-8 rounded-2xl border border-dashed border-border p-6 text-muted-foreground sm:mt-14 lg:mt-16">
-        The latest pets could not be loaded just now. Try again in a few minutes.
+        The latest pets could not be loaded just now. Try again in a few
+        minutes.
       </p>
     );
   }
@@ -72,13 +81,18 @@ export async function RecentPetsList() {
   if (pets.length === 0) {
     return (
       <div className="mt-8 rounded-2xl border border-dashed border-border p-6 sm:mt-14 lg:mt-16">
-        <p className="text-muted-foreground">Every listed pet has found a home. New listings will show up here.</p>
+        <p className="text-muted-foreground">
+          Every listed pet has found a home. New listings will show up here.
+        </p>
         <Link
           href="/dashboard/add-pet"
           className="group mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-primary underline-offset-4 hover:underline sm:text-base"
         >
           List a pet
-          <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
+          <ArrowRight
+            aria-hidden
+            className="size-4 transition-transform group-hover:translate-x-0.5"
+          />
         </Link>
       </div>
     );
@@ -132,12 +146,20 @@ export async function RecentPetsList() {
                   <div className="mt-1 space-y-0.5 text-xs text-muted-foreground sm:mt-1.5 sm:text-sm">
                     {age && (
                       <p className="flex items-center gap-1">
-                        <Cake aria-hidden className="size-3.5 shrink-0" strokeWidth={1.75} />
+                        <Cake
+                          aria-hidden
+                          className="size-3.5 shrink-0"
+                          strokeWidth={1.75}
+                        />
                         <span className="truncate tabular-nums">{age}</span>
                       </p>
                     )}
                     <p className="flex items-center gap-1">
-                      <MapPin aria-hidden className="size-3.5 shrink-0" strokeWidth={1.75} />
+                      <MapPin
+                        aria-hidden
+                        className="size-3.5 shrink-0"
+                        strokeWidth={1.75}
+                      />
                       <span className="truncate">{pet.petLocation}</span>
                     </p>
                   </div>

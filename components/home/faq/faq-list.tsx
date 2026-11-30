@@ -15,8 +15,17 @@ const answerBox = "pb-4 md:pb-5 md:pl-11";
 const answerText =
   "max-w-2xl text-[0.9375rem] leading-[1.375rem] text-pretty text-muted-foreground sm:text-base md:leading-6";
 
-function Questions({ items }: { items: Faq[] }) {
-  return items.map(({ q, a }, i) => (
+/*
+  The stock shadcn accordion as a stack of cards, all closed at first, one open at a time. The box always
+  keeps room for one open answer, so opening or closing a question never moves the picture or the next
+  section, not even while the answer animates. Two hidden layers give the box its two rows: the same list
+  closed, then every answer stacked in one cell (as tall as the longest at the current width). The real
+  list lies over both and opens into the second row. From lg the box is a subgrid of the FAQ grid, so the
+  picture beside it fills the first row: exactly as tall as the closed list.
+*/
+export function FaqList({ items, className }: { items: Faq[]; className?: string }) {
+  // Rendered twice: the real list, and the hidden closed copy that sizes the first row.
+  const questions = items.map(({ q, a }, i) => (
     <AccordionItem
       key={q}
       value={q}
@@ -45,26 +54,12 @@ function Questions({ items }: { items: Faq[] }) {
       </AccordionContent>
     </AccordionItem>
   ));
-}
 
-/*
-  The stock shadcn accordion as a stack of cards, all closed at first, one open at a time. The box always
-  keeps room for one open answer, so opening or closing a question never moves the picture or the next
-  section, not even while the answer animates. Two hidden layers give the box its two rows: the same list
-  closed, then every answer stacked in one cell (as tall as the longest at the current width). The real
-  list lies over both and opens into the second row. From lg the box is a subgrid of the FAQ grid, so the
-  picture beside it fills the first row: exactly as tall as the closed list.
-*/
-export function FaqList({ items, className }: { items: Faq[]; className?: string }) {
   return (
     <div className={cn("grid lg:grid-rows-subgrid", className)}>
-      <Accordion className={cn(listClass, "col-start-1 row-span-2 row-start-1 self-start")}>
-        <Questions items={items} />
-      </Accordion>
+      <Accordion className={cn(listClass, "col-start-1 row-span-2 row-start-1 self-start")}>{questions}</Accordion>
       <div aria-hidden inert className="invisible col-start-1 row-start-1">
-        <Accordion className={listClass}>
-          <Questions items={items} />
-        </Accordion>
+        <Accordion className={listClass}>{questions}</Accordion>
       </div>
       {/* An open answer's panel: the card's 1px border and the panel padding listClass sets. */}
       <div aria-hidden inert className="invisible col-start-1 row-start-2 border-x border-transparent px-5 sm:px-6">

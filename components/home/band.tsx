@@ -8,18 +8,7 @@ const tones = {
 // Two gentle crests across the width; filled below the line.
 const wave = "M0 28C120 8 240 8 360 28S600 48 720 28S960 8 1080 28S1320 48 1440 28V48H0Z";
 
-function Wave({ className }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden
-      viewBox="0 0 1440 48"
-      preserveAspectRatio="none"
-      className={cn("pointer-events-none absolute inset-x-0 block h-5 w-full sm:h-8 lg:h-12", className)}
-    >
-      <path d={wave} fill="currentColor" />
-    </svg>
-  );
-}
+const waveClass = "pointer-events-none absolute inset-x-0 block h-5 w-full sm:h-8 lg:h-12";
 
 // A full-width colour ground with wavy top and bottom edges that groups the home sections inside it
 // into one chapter. Both waves lie in the top padding of the section below them (the band's first
@@ -34,10 +23,24 @@ export function Band({
   return (
     <div className={cn("relative", t.bg, className)} {...props}>
       {/* Top edge: the paper cut back over the band's straight top, filled from the top down to the curve. */}
-      <Wave className="-top-px -scale-y-100 text-background" />
+      <svg
+        aria-hidden
+        viewBox="0 0 1440 48"
+        preserveAspectRatio="none"
+        className={cn(waveClass, "-top-px -scale-y-100 text-background")}
+      >
+        <path d={wave} fill="currentColor" />
+      </svg>
       {children}
       {/* Bottom edge: the band's colour hanging into the next section, out of phase with the top. */}
-      <Wave className={cn("top-full -mt-px rotate-180", t.fill)} />
+      <svg
+        aria-hidden
+        viewBox="0 0 1440 48"
+        preserveAspectRatio="none"
+        className={cn(waveClass, "top-full -mt-px rotate-180", t.fill)}
+      >
+        <path d={wave} fill="currentColor" />
+      </svg>
     </div>
   );
 }

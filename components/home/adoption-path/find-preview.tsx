@@ -8,7 +8,7 @@ export function FindPreview() {
     <Window page="Pet listing">
       <div className="flex items-center gap-2 rounded-md border border-input bg-card px-2.5 py-1.5 text-xs text-muted-foreground">
         <Search className="size-3.5 shrink-0" />
-        Search pet by name
+        Search by name or location
       </div>
       <div className="mt-2.5 flex flex-wrap gap-1.5 text-[0.6875rem] font-medium">
         {["Cats", "Dogs", "Rabbits", "Fish"].map((k) => (

@@ -14,7 +14,7 @@ export function Logo({ className, inverse = false }: { className?: string; inver
       {/* The navy paw needs a light tile to read on a dark ground: the dark theme, or an ink bar. */}
       <span className={cn("grid size-10 place-items-center rounded-lg dark:bg-[#f7f9f8]", inverse && "bg-[#f7f9f8]")}>
         <Image
-          src="/images/petconnect-logo.png"
+          src="/images/brand/petconnect-logo.png"
           alt=""
           width={36}
           height={36}

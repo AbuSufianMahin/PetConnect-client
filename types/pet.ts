@@ -20,3 +20,6 @@ export type Pet = {
   requested_at?: string;
   adopted_at?: string;
 };
+
+// What a pet card shows.
+export type PetSummary = Pick<Pet, "_id" | "petName" | "petAge" | "petCategory" | "petLocation" | "photoURL">;

@@ -40,7 +40,7 @@ export function Hero() {
                     className="absolute inset-x-[4%] top-[12%] bottom-[-6%] bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--hero-foreground)_30%,transparent)_15%,transparent)]"
                   />
                   <Image
-                    src="/images/group-of-pets.webp"
+                    src="/images/hero/group-of-pets.webp"
                     alt="A black and white cat, a golden retriever with a budgie on its head, a hamster, a lop-eared rabbit and a goldfish in a bowl"
                     width={1586}
                     height={992}

@@ -1,0 +1,55 @@
+import { cacheLife } from "next/cache";
+import { axiosPublic } from "@/lib/api";
+import type { Pet, PetSummary } from "@/types/pet";
+
+// Server-side reads for the public pet pages, cached so the pages render on the server.
+
+export type RecentPet = PetSummary & Pick<Pet, "createdAt">;
+
+// Up to eight pets still waiting for a home, newest first.
+export async function getRecentPets(): Promise<RecentPet[] | null> {
+  "use cache";
+  try {
+    const { data } = await axiosPublic.get<RecentPet[]>("/recent-pets");
+    cacheLife("minutes");
+    return data;
+  } catch {
+    cacheLife("seconds"); // try again soon if the server was down
+    return null;
+  }
+}
+
+// The first `pages` pages of pets still open for adoption, newest first, optionally of one kind and with
+// `q` in the name or location. The server caps a page at 50 pets, so each page is its own request.
+export async function getListedPets({
+  category,
+  q,
+  pages,
+  pageSize,
+}: {
+  category: string;
+  q: string;
+  pages: number;
+  pageSize: number;
+}): Promise<{ pets: Pet[]; hasMore: boolean } | null> {
+  "use cache";
+  try {
+    const results = await Promise.all(
+      Array.from({ length: pages }, (_, i) =>
+        axiosPublic.get<{ pets: Pet[]; hasMore: boolean }>("/active-donation-pets", {
+          params: {
+            page: i + 1,
+            limit: pageSize,
+            category: category || undefined,
+            search: q || undefined,
+          },
+        }),
+      ),
+    );
+    cacheLife("minutes");
+    return { pets: results.flatMap((r) => r.data.pets), hasMore: results[results.length - 1].data.hasMore };
+  } catch {
+    cacheLife("seconds");
+    return null;
+  }
+}

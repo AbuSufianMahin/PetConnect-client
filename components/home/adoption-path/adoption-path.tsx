@@ -13,7 +13,7 @@ import { StoryPreview } from "./story-preview";
 const steps: Step[] = [
   {
     title: "Find a pet",
-    text: "Browse by kind or search by name. The listing only shows pets that are still waiting for a home.",
+    text: "Browse by kind or search by name or location. The listing only shows pets that are still waiting for a home.",
     preview: <FindPreview />,
   },
   {

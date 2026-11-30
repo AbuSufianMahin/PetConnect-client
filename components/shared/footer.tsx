@@ -63,7 +63,7 @@ export async function Footer() {
           <div className="col-span-2 lg:col-span-6">
             <Link href="/" className="group inline-flex max-w-full items-center gap-3 rounded-lg sm:gap-4">
               <Image
-                src="/images/petconnect-logo.png"
+                src="/images/brand/petconnect-logo.png"
                 alt=""
                 width={64}
                 height={64}

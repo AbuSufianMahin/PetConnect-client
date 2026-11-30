@@ -19,7 +19,7 @@ export function PetsPanel() {
         className="group relative block min-h-64 overflow-hidden rounded-xl p-0"
       >
         <Image
-          src="/images/girl-and-puppy.webp"
+          src="/images/auth/girl-and-puppy.webp"
           alt="A child hugging a brown and white puppy on a city street"
           fill
           sizes="16rem"

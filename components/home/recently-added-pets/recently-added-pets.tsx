@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { ArrowRight, PawPrint } from "lucide-react";
 import { Container } from "@/components/shared/container";
-import { Perforation } from "./perforation";
+import { PetPassSkeleton } from "@/components/pets/pet-pass-skeleton";
 import { petGridClass, RecentPetsList } from "./recent-pets-list";
 
 export function RecentlyAddedPets() {
@@ -43,17 +43,7 @@ export function RecentlyAddedPets() {
           fallback={
             <ul className={petGridClass}>
               {Array.from({ length: 8 }, (_, i) => (
-                <li key={i} aria-hidden className="overflow-hidden max-sm:nth-[n+5]:hidden rounded-2xl border border-border bg-card">
-                  <div className="p-1.5 pb-3 sm:p-2 sm:pb-4">
-                    <div className="aspect-4/3 animate-pulse sm:aspect-square rounded-[0.875rem] bg-muted" />
-                  </div>
-                  <div className="relative space-y-2 bg-muted/50 px-3 pt-3.5 pb-3 sm:px-5 sm:pt-5 sm:pb-5">
-                    <Perforation className="absolute inset-x-0 top-0" />
-                    <div className="h-5 w-2/3 animate-pulse rounded bg-muted sm:h-7" />
-                    <div className="h-3 w-1/2 animate-pulse rounded bg-muted sm:h-4" />
-                    <div className="h-3 w-2/5 animate-pulse rounded bg-muted sm:h-4" />
-                  </div>
-                </li>
+                <PetPassSkeleton key={i} className="max-sm:nth-[n+5]:hidden" />
               ))}
             </ul>
           }

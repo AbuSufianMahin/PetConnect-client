@@ -34,7 +34,7 @@ export default function AuthLayout({
         <div className="relative h-full overflow-hidden rounded-[1.75rem] bg-hero">
           {/* Settles in once on load: a slight zoom and fade, CSS only. */}
           <Image
-            src="/images/girl-and-puppy.webp"
+            src="/images/auth/girl-and-puppy.webp"
             alt="A girl crouched on a quiet street, hugging a smiling brown and white puppy"
             fill
             preload

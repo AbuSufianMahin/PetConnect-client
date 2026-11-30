@@ -1,5 +1,5 @@
 import { AdoptionPath } from "@/components/home/adoption-path/adoption-path";
-import { Band } from "@/components/home/band";
+import { Band } from "@/components/shared/band";
 import { FAQ } from "@/components/home/faq/faq";
 import { Hero } from "@/components/home/hero/hero";
 import { Mission } from "@/components/home/mission/mission";

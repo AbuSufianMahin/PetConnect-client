@@ -3,6 +3,7 @@
 ## Code rules
 - One React component per `.tsx` file. Plain helper functions and constants can share the file.
 - Don't break a component into smaller components unless it's needed: keep markup inline until the component grows past about 150-200 lines, or a piece is reused. Not every 50 lines.
+- Use as few components as the code allows. Add a wrapper or inner component only when it's required, for example a `Suspense` boundary around a hook that suspends. Check first that the hook really suspends there. Don't add one just to pass a prop or call a hook.
 - An extracted component goes in its own sibling file in the same folder, named after the component (for example `RecentPetsList`, used by `recently-added-pets.tsx`, lives in `recent-pets-list.tsx` next to it). The same applies under `app/` and `components/`.
 
 ## Data fetching

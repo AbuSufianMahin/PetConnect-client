@@ -9,7 +9,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import { useAuth } from "@/hooks/use-auth";
 import { cn } from "@/lib/utils";
 import { inkOutline } from "./ink";
-import { UserAvatar } from "./nav-account";
+import { UserAvatar } from "./user-avatar";
 import {
   adoptLinks,
   browseCampaigns,

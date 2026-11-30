@@ -1,6 +1,5 @@
 "use client";
 
-import { Suspense } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -12,18 +11,7 @@ const tabs = [
 
 // The layout stays mounted between the two pages, so the pill slides across instead of jumping.
 export function AuthSwitch() {
-  return (
-    <Suspense fallback={<SwitchList pathname={null} />}>
-      <SwitchWithPath />
-    </Suspense>
-  );
-}
-
-function SwitchWithPath() {
-  return <SwitchList pathname={usePathname()} />;
-}
-
-function SwitchList({ pathname }: { pathname: string | null }) {
+  const pathname = usePathname();
   const current = tabs.findIndex((t) => t.href === pathname);
   return (
     <nav aria-label="Log in or create an account" className="relative grid grid-cols-2 rounded-full bg-muted p-1">

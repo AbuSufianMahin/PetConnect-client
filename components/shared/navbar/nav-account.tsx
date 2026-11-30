@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { ArrowRight, LayoutDashboard, LogOut } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { buttonVariants } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -13,18 +12,10 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { type AuthUser, useAuth } from "@/hooks/use-auth";
+import { useAuth } from "@/hooks/use-auth";
 import { cn } from "@/lib/utils";
 import { inkGhost, inkSolid } from "./ink";
-
-export function UserAvatar({ user }: { user: AuthUser }) {
-  return (
-    <Avatar size="lg">
-      {user.photoURL && <AvatarImage src={user.photoURL} alt="" referrerPolicy="no-referrer" />}
-      <AvatarFallback>{(user.displayName || user.email || "?").charAt(0).toUpperCase()}</AvatarFallback>
-    </Avatar>
-  );
-}
+import { UserAvatar } from "./user-avatar";
 
 // The bar's right end: the account menu when signed in, otherwise Log in and Create account.
 export function NavAccount() {

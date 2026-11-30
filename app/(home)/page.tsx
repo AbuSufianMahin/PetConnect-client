@@ -3,6 +3,7 @@ import { Band } from "@/components/home/band";
 import { FAQ } from "@/components/home/faq/faq";
 import { Hero } from "@/components/home/hero/hero";
 import { Mission } from "@/components/home/mission/mission";
+import { RecentlyAddedPets } from "@/components/home/recently-added-pets/recently-added-pets";
 import { TopContributors } from "@/components/home/top-contributors/top-contributors";
 
 // Grounds follow the page's two halves, not every other section: the hero card and the pets on paper,
@@ -12,7 +13,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      {/* <RecentlyAddedPets /> */}
+      <RecentlyAddedPets />
       <Band tone="warm">
         <AdoptionPath />
       </Band>

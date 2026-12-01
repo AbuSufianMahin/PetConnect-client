@@ -27,7 +27,7 @@ export function HeroQuickLinks() {
     <nav
       aria-label="Quick links"
       className={cn(
-        "relative z-10 mx-2 mt-2 rounded-2xl sm:absolute sm:bottom-0 sm:left-1/2 sm:mx-0 sm:mt-0 sm:w-[calc(100%-5rem)] sm:max-w-xl sm:-translate-x-1/2 sm:translate-y-1/2 border border-border bg-card p-1 shadow-md sm:shadow-lg dark:shadow-black/40 animate-rise delay-300 lg:left-16 lg:w-[calc((100%-10rem)/2.12)] lg:max-w-none lg:translate-x-0",
+        "relative z-10 mx-2 mt-2 rounded-2xl sm:absolute sm:bottom-0 sm:left-1/2 sm:mx-0 sm:mt-0 sm:w-[calc(100%-5rem)] sm:max-w-xl md:w-[calc(100%-8rem)] sm:-translate-x-1/2 sm:translate-y-1/2 border border-border bg-card p-1 shadow-md sm:shadow-lg dark:shadow-black/40 animate-rise delay-300 lg:left-16 lg:w-[calc((100%-10rem)/2.12)] lg:max-w-none lg:translate-x-0",
         pillState,
       )}
     >

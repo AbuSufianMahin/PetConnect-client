@@ -1,4 +1,5 @@
 import {
+  Bird,
   Cat,
   ClipboardList,
   Dog,
@@ -42,6 +43,7 @@ export const petKinds: { name: string; href: string; icon: LucideIcon; tint: str
   { name: "Dogs", href: "/pet-listing?category=Dog", icon: Dog, tint: "#e0674f" },
   { name: "Rabbits", href: "/pet-listing?category=Rabbit", icon: Rabbit, tint: "#5f9a54" },
   { name: "Fish", href: "/pet-listing?category=Fish", icon: Fish, tint: "#3a8cc4" },
+  { name: "Birds", href: "/pet-listing?category=Bird", icon: Bird, tint: "#8a6cc4" },
   { name: "Other pets", href: "/pet-listing?category=Other", icon: PawPrint, tint: "#a07f52" },
 ];
 

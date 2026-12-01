@@ -81,7 +81,7 @@ export default function PetListingPage({ searchParams }: PageProps<"/pet-listing
               with no scrollbar drawn. */}
           <aside
             aria-label="Filters"
-            className="min-w-0 lg:sticky lg:top-[calc(var(--nav-h)+1.5rem)] lg:max-h-[calc(100dvh-var(--nav-h)-3rem)] lg:overflow-y-auto lg:overscroll-contain lg:rounded-[1.375rem] lg:[scrollbar-width:none] lg:[&::-webkit-scrollbar]:hidden"
+            className="min-w-0 lg:sticky lg:top-[calc(var(--nav-h)+1.5rem)] lg:max-h-[calc(100dvh-var(--nav-h)-3rem)] lg:overflow-y-auto lg:overscroll-contain lg:rounded-[1.375rem] lg:scrollbar-none lg:[&::-webkit-scrollbar]:hidden"
           >
             <Suspense fallback={<ListingControls />}>
               <ListingControls params={searchParams} shown={shown} />

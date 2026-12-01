@@ -11,7 +11,7 @@ export function Hero() {
         <div className="overflow-hidden rounded-[1.75rem] bg-band-cool shadow-lg sm:rounded-[2rem] sm:shadow-xl dark:shadow-black/40">
           <div className="relative">
             <div className="overflow-hidden bg-hero text-hero-foreground">
-              <div className="grid items-end gap-4 px-4 pt-10 md:pt-12 sm:px-10 lg:grid-cols-[1fr_1.12fr] lg:gap-8 lg:px-16 lg:pt-10">
+              <div className="grid items-end gap-4 px-4 pt-10 sm:px-10 md:px-16 md:pt-14 lg:grid-cols-[1fr_1.12fr] lg:gap-8 lg:pt-14">
                 <div className="relative z-1 self-center pb-2 text-center animate-rise lg:pb-16 lg:text-left">
                   <h1
                     id="hero-title"
@@ -28,7 +28,7 @@ export function Hero() {
                     </span>
                   </h1>
                   <p className="mx-auto mt-6 max-w-md text-base text-pretty text-hero-muted sm:text-lg lg:mx-0">
-                    Cats, dogs, rabbits and fish, each listed by the person caring for them now. Read a pet&apos;s
+                    Cats, dogs, rabbits, fish and birds, each listed by the person caring for them now. Read a pet&apos;s
                     story and send an adoption request from its page.
                   </p>
                 </div>
@@ -55,9 +55,9 @@ export function Hero() {
             <HeroQuickLinks />
           </div>
 
-          <div className="px-4 pt-4 pb-5 sm:px-10 sm:pt-14 sm:pb-8 lg:px-16 lg:pb-12">
+          <div className="px-4 pt-4 pb-5 sm:px-10 sm:pt-14 sm:pb-10 md:px-16 md:pt-16 md:pb-14 lg:pb-16">
             <h2 className="text-xl font-semibold tracking-tight sm:text-3xl">Browse pets by kind</h2>
-            <PetCategories className="mt-2 sm:mt-7" />
+            <PetCategories className="mt-2 sm:mt-4" />
           </div>
         </div>
       </Container>

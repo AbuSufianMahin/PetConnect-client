@@ -9,22 +9,22 @@ import { cn } from "@/lib/utils";
 
 export function PetCategories({ className }: { className?: string }) {
   return (
-    <ul className={cn("grid grid-cols-2 gap-1 sm:gap-3 md:grid-cols-5 lg:gap-4", className)}>
+    <ul className={cn("grid grid-cols-2 gap-1 sm:grid-cols-2 sm:gap-2 lg:grid-cols-6", className)}>
       {petKinds.map(({ name, href, icon: Icon, tint }) => (
-        <li key={href} className="max-md:last:col-span-2">
+        <li key={href}>
           <Link
             href={href}
             style={{ "--tint": tint } as CSSProperties}
-            className="group relative flex h-full items-center gap-2 rounded-xl border border-border bg-card p-2.5 dark:bg-white/5 shadow-xs transition-[translate,border-color] duration-200 ease-out after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-[0_14px_30px_-16px_var(--tint)] after:opacity-0 after:transition-opacity after:duration-200 hover:-translate-y-0.5 hover:border-[color-mix(in_oklab,var(--tint)_40%,transparent)] hover:after:opacity-100 active:translate-y-0 md:flex-col md:px-2 md:py-6 md:text-center lg:px-4 lg:py-7"
+            className="group relative flex h-full items-center gap-2 rounded-xl border border-border bg-card p-2.5 dark:bg-white/5 shadow-xs transition-[translate,border-color] duration-200 ease-out after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-[0_14px_30px_-16px_var(--tint)] after:opacity-0 after:transition-opacity after:duration-200 hover:-translate-y-0.5 hover:border-[color-mix(in_oklab,var(--tint)_40%,transparent)] hover:after:opacity-100 active:translate-y-0 lg:flex-col lg:px-3 lg:py-7 lg:text-center"
           >
             <ArrowUpRight
               aria-hidden
               className="absolute top-3 right-3 size-4 -translate-x-1 translate-y-1 text-(--tint) opacity-0 transition duration-200 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100"
             />
-            <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-[color-mix(in_oklab,var(--tint)_15%,var(--card))] text-(--tint) transition-colors duration-300 group-hover:bg-(--tint) group-hover:text-white md:size-14 md:rounded-xl">
-              <Icon aria-hidden className="size-5 transition-transform duration-300 ease-out group-hover:scale-110 md:size-7" />
+            <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-[color-mix(in_oklab,var(--tint)_15%,var(--card))] text-(--tint) transition-colors duration-300 group-hover:bg-(--tint) group-hover:text-white lg:size-14 lg:rounded-xl">
+              <Icon aria-hidden className="size-5 transition-transform duration-300 ease-out group-hover:scale-110 lg:size-7" />
             </span>
-            <span className="font-heading text-base font-semibold tracking-tight whitespace-nowrap lg:text-lg">{name}</span>
+            <span className="min-w-0 font-heading text-base leading-tight font-semibold tracking-tight text-balance xl:text-lg">{name}</span>
           </Link>
         </li>
       ))}

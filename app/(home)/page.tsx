@@ -7,14 +7,16 @@ import { Mission } from "@/components/home/mission/mission";
 import { RecentlyAddedPets } from "@/components/home/recently-added-pets/recently-added-pets";
 import { TopContributors } from "@/components/home/top-contributors/top-contributors";
 
-// Grounds follow the page's two halves, not every other section: the hero card and the pets on paper,
+// Grounds follow the page's two halves, not every other section: the navy hero card on apricot, the pets on paper,
 // the adoption steps on apricot, the mission's photographs on paper, the giving pair (campaigns and the
 // donors behind them) sharing one sky band, the FAQ on paper, then the closing call rising out of the
 // paper in an ink wave and running straight into the footer.
 export default function HomePage() {
   return (
     <>
-      <Hero />
+      <Band tone="warm" topWave={false}>
+        <Hero />
+      </Band>
       <RecentlyAddedPets />
       <Band tone="warm">
         <AdoptionPath />

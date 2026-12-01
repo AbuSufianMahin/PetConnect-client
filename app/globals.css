@@ -108,6 +108,11 @@
   --hero-foreground: #f5f1e8;
   --hero-muted: #b9c4d6;
   --hero-accent: #f2a65a;
+  /* Rings behind the pets, stepping lighter from the navy toward the disc. */
+  --hero-ring-1: #1c335a;
+  --hero-ring-2: #243f6c;
+  --hero-ring-3: #2f4f84;
+  --hero-sun: #dce7f3;
 
   --nav-h: 4.5rem;
 }
@@ -159,6 +164,10 @@
   --hero-foreground: #f2eee6;
   --hero-muted: #b3bed0;
   --hero-accent: #f2a65a;
+  --hero-ring-1: #172c4f;
+  --hero-ring-2: #1e375f;
+  --hero-ring-3: #284673;
+  --hero-sun: #c9d8ec;
 }
 
 @layer base {
@@ -173,7 +182,8 @@
     scroll-padding-top: calc(var(--nav-h) + 1rem);
   }
   ::selection {
-    background: color-mix(in oklab, var(--primary) 22%, transparent);
+    background: var(--primary);
+    color: var(--primary-foreground);
   }
   :focus-visible {
     outline: 2px solid var(--ring);
@@ -195,6 +205,19 @@
   &:focus-visible {
     background-size: 100% 1px;
   }
+}
+
+/* Home hero: flat concentric rings rising from the band's lower edge behind the pets, like a sunrise.
+   Hard colour stops (a hair apart so the edges stay smooth), no blur. Sized on a square centred on its bottom edge. */
+@utility hero-rings {
+  background: radial-gradient(
+    closest-side,
+    var(--hero-sun) 62.5%,
+    var(--hero-ring-3) calc(62.5% + 1px) 75%,
+    var(--hero-ring-2) calc(75% + 1px) 87.5%,
+    var(--hero-ring-1) calc(87.5% + 1px) 100%,
+    transparent calc(100% + 1px)
+  );
 }
 
 /* Entrance used by the hero: transform and opacity only, so it stays on the compositor.

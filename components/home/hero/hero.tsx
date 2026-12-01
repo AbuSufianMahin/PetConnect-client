@@ -6,13 +6,13 @@ import { PetCategories } from "./pet-categories";
 
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="pt-4 pb-8 sm:pt-6 sm:pb-12">
+    <section aria-labelledby="hero-title" className="pt-4 pb-8 sm:pt-6 sm:pb-16">
       <Container>
-        <div className="overflow-hidden rounded-[1.75rem] border border-border bg-muted shadow-lg sm:rounded-[2rem] sm:shadow-xl dark:shadow-black/40">
+        <div className="overflow-hidden rounded-[1.75rem] bg-band-cool shadow-lg sm:rounded-[2rem] sm:shadow-xl dark:shadow-black/40">
           <div className="relative">
             <div className="overflow-hidden bg-hero text-hero-foreground">
-              <div className="grid items-end gap-4 px-4 pt-12 sm:px-10 lg:grid-cols-[1fr_1.12fr] lg:gap-8 lg:px-16 lg:pt-10">
-                <div className="self-center pb-2 text-center animate-rise lg:pb-16 lg:text-left">
+              <div className="grid items-end gap-4 px-4 pt-10 md:pt-12 sm:px-10 lg:grid-cols-[1fr_1.12fr] lg:gap-8 lg:px-16 lg:pt-10">
+                <div className="relative z-1 self-center pb-2 text-center animate-rise lg:pb-16 lg:text-left">
                   <h1
                     id="hero-title"
                     className="text-[clamp(2rem,9.5vw,2.5rem)] leading-[1.04] font-semibold tracking-[-0.035em] sm:text-[clamp(2.5rem,6vw,3rem)] lg:text-[clamp(2.5rem,4.8vw,4.5rem)]"
@@ -34,10 +34,10 @@ export function Hero() {
                 </div>
 
                 <div className="relative -mx-4 pt-2 animate-rise delay-150 [--rise:20px] sm:mx-auto sm:w-full sm:max-w-xl sm:pt-0 lg:max-w-none">
-                  {/* Soft, static light behind the pets: a faint tint of the band's ink, fading out to the edges. */}
+                  {/* Sunrise rings behind the pets, centred on the band's lower edge; the band clips the lower half. */}
                   <span
                     aria-hidden
-                    className="absolute inset-x-[4%] top-[12%] bottom-[-6%] bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--hero-foreground)_30%,transparent)_15%,transparent)]"
+                    className="hero-rings absolute bottom-0 left-1/2 aspect-square w-[160%] -translate-x-1/2 translate-y-1/2"
                   />
                   <Image
                     src="/images/hero/group-of-pets.webp"
@@ -57,7 +57,7 @@ export function Hero() {
 
           <div className="px-4 pt-4 pb-5 sm:px-10 sm:pt-14 sm:pb-8 lg:px-16 lg:pb-12">
             <h2 className="text-xl font-semibold tracking-tight sm:text-3xl">Browse pets by kind</h2>
-            <PetCategories className="mt-4 sm:mt-7" />
+            <PetCategories className="mt-2 sm:mt-7" />
           </div>
         </div>
       </Container>

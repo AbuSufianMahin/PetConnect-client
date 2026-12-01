@@ -15,7 +15,7 @@ export function PetCategories({ className }: { className?: string }) {
           <Link
             href={href}
             style={{ "--tint": tint } as CSSProperties}
-            className="group relative flex h-full items-center gap-2 rounded-xl border border-border bg-card p-2.5 shadow-xs transition-[translate,border-color] duration-200 ease-out after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-[0_14px_30px_-16px_var(--tint)] after:opacity-0 after:transition-opacity after:duration-200 hover:-translate-y-0.5 hover:border-[color-mix(in_oklab,var(--tint)_40%,transparent)] hover:after:opacity-100 active:translate-y-0 md:flex-col md:px-2 md:py-6 md:text-center lg:px-4 lg:py-7"
+            className="group relative flex h-full items-center gap-2 rounded-xl border border-border bg-card p-2.5 dark:bg-white/5 shadow-xs transition-[translate,border-color] duration-200 ease-out after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-[0_14px_30px_-16px_var(--tint)] after:opacity-0 after:transition-opacity after:duration-200 hover:-translate-y-0.5 hover:border-[color-mix(in_oklab,var(--tint)_40%,transparent)] hover:after:opacity-100 active:translate-y-0 md:flex-col md:px-2 md:py-6 md:text-center lg:px-4 lg:py-7"
           >
             <ArrowUpRight
               aria-hidden

@@ -181,6 +181,12 @@
     @apply font-sans;
     scroll-padding-top: calc(var(--nav-h) + 1rem);
   }
+  /* Tailwind v4 leaves buttons on the default arrow; every enabled button shows the hand, as links do. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary {
+    cursor: pointer;
+  }
   ::selection {
     background: var(--primary);
     color: var(--primary-foreground);

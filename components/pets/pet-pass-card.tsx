@@ -23,7 +23,7 @@ export function PetPassCard({ pet }: { pet: PetSummary }) {
     >
       <div className="p-1.5 pb-3 sm:p-2 sm:pb-4">
         {/* 4:3 on phones keeps a one-column list from running too long; square from sm. */}
-        <div className="group/photo relative aspect-4/3 overflow-hidden rounded-[0.875rem] bg-[color-mix(in_oklab,var(--tint)_14%,var(--card))] sm:aspect-square">
+        <div className="group/photo relative aspect-4/3 overflow-hidden rounded-[0.7rem] bg-[color-mix(in_oklab,var(--tint)_14%,var(--card))] sm:aspect-square">
           <Image
             src={pet.photoURL}
             alt=""

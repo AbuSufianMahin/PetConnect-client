@@ -1,4 +1,5 @@
 import { LoaderCircle, Search, X } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 // The pet search box: a round field with a spinner while the list updates and a clear button once there is
 // text. Used inline above the list and inside the phone filter sheet; the listing controls own its state.
@@ -9,6 +10,7 @@ export function SearchField({
   onChange,
   onClear,
   onSubmit,
+  className,
 }: {
   id: string;
   value: string;
@@ -16,6 +18,7 @@ export function SearchField({
   onChange: (value: string) => void;
   onClear: () => void;
   onSubmit: () => void;
+  className?: string;
 }) {
   return (
     <form
@@ -24,7 +27,7 @@ export function SearchField({
         e.preventDefault();
         onSubmit();
       }}
-      className="group/search relative"
+      className={cn("group/search relative", className)}
     >
       <label htmlFor={id} className="sr-only">
         Search pets by name or location

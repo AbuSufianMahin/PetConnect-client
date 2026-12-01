@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { PawPrint } from "lucide-react";
 import { ListingControls } from "@/components/pet-listing/listing-controls";
 import { PetResults } from "@/components/pet-listing/pet-results";
-import { PAGE_SIZE, readListingQuery, resultsGridClass } from "@/components/pet-listing/listing-params";
+import { PAGE_SIZE, readListingQuery, resultsBarClass, resultsGridClass } from "@/components/pet-listing/listing-params";
 import { PetPassSkeleton } from "@/components/pets/pet-pass-skeleton";
 import { Band } from "@/components/shared/band";
 import { Container } from "@/components/shared/container";
@@ -25,8 +25,8 @@ export const metadata: Metadata = {
 export default function PetListingPage({ searchParams }: PageProps<"/pet-listing">) {
   // How many pets the list holds, for the phone filter sheet's button: the same cached read the list makes.
   const shown = searchParams.then(async (raw) => {
-    const { category, q, page } = readListingQuery(raw);
-    const data = await getListedPets({ category, q, pages: page, pageSize: PAGE_SIZE });
+    const { page, ...query } = readListingQuery(raw);
+    const data = await getListedPets({ ...query, pages: page, pageSize: PAGE_SIZE });
     return data ? data.pets.length : null;
   });
 
@@ -77,7 +77,12 @@ export default function PetListingPage({ searchParams }: PageProps<"/pet-listing
           sticky left column, the list beside them. Below lg they stack. */}
       <Band tone="warm" topWave={false} className="[--hole:var(--band-warm)]">
         <Container className="grid grid-cols-1 gap-8 pt-12 pb-16 sm:pt-16 sm:pb-24 lg:grid-cols-[15.5rem_minmax(0,1fr)] lg:items-start lg:gap-10 lg:pt-20 xl:grid-cols-[17rem_minmax(0,1fr)] xl:gap-12">
-          <aside aria-label="Filters" className="min-w-0 lg:sticky lg:top-[calc(var(--nav-h)+1.5rem)]">
+          {/* Sticky from lg. The filters fit a 2xl screen; on a shorter one the column scrolls on its own,
+              with no scrollbar drawn. */}
+          <aside
+            aria-label="Filters"
+            className="min-w-0 lg:sticky lg:top-[calc(var(--nav-h)+1.5rem)] lg:max-h-[calc(100dvh-var(--nav-h)-3rem)] lg:overflow-y-auto lg:overscroll-contain lg:rounded-[1.375rem] lg:[scrollbar-width:none] lg:[&::-webkit-scrollbar]:hidden"
+          >
             <Suspense fallback={<ListingControls />}>
               <ListingControls params={searchParams} shown={shown} />
             </Suspense>
@@ -87,7 +92,9 @@ export default function PetListingPage({ searchParams }: PageProps<"/pet-listing
             <Suspense
               fallback={
                 <>
-                  <div aria-hidden className="h-8 w-40 animate-pulse rounded-lg bg-muted" />
+                  <div aria-hidden className={resultsBarClass}>
+                    <span className="h-8 w-56 animate-pulse rounded-full bg-muted" />
+                  </div>
                   <ul className={cn(resultsGridClass, "mt-5 sm:mt-6")}>
                     {Array.from({ length: 6 }, (_, i) => (
                       <PetPassSkeleton key={i} className="max-sm:nth-[n+3]:hidden" />

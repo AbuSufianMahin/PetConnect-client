@@ -21,14 +21,21 @@ export async function getRecentPets(): Promise<RecentPet[] | null> {
 
 // The first `pages` pages of pets still open for adoption, newest first, optionally of one kind and with
 // `q` in the name or location. The server caps a page at 50 pets, so each page is its own request.
+// Age, gender and size are sent as they are ("young", "female", "small"); empty ones are left out.
 export async function getListedPets({
   category,
   q,
+  age = "",
+  gender = "",
+  size = "",
   pages,
   pageSize,
 }: {
   category: string;
   q: string;
+  age?: string;
+  gender?: string;
+  size?: string;
   pages: number;
   pageSize: number;
 }): Promise<{ pets: Pet[]; hasMore: boolean } | null> {
@@ -42,6 +49,9 @@ export async function getListedPets({
             limit: pageSize,
             category: category || undefined,
             search: q || undefined,
+            age: age || undefined,
+            gender: gender || undefined,
+            size: size || undefined,
           },
         }),
       ),

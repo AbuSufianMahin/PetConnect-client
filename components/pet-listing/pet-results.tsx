@@ -1,15 +1,17 @@
 import Link from "next/link";
-import { ArrowRight, RotateCw, SearchX } from "lucide-react";
+import { ArrowDownWideNarrow, ArrowRight, RotateCw, SearchX } from "lucide-react";
 import { PetPassCard } from "@/components/pets/pet-pass-card";
 import { buttonVariants } from "@/components/ui/button";
 import { getListedPets } from "@/lib/pets-data";
 import { cn } from "@/lib/utils";
 import {
   type RawSearchParams,
+  countMoreFilters,
   listingHref,
   listingKinds,
   PAGE_SIZE,
   readListingQuery,
+  resultsBarClass,
   resultsGridClass,
 } from "./listing-params";
 import { ShowMorePets } from "./show-more-pets";
@@ -20,7 +22,8 @@ const quietLink =
 // The list for the URL's kind, search and page: rendered on the server, newest first.
 export async function PetResults({ searchParams }: { searchParams: Promise<RawSearchParams> }) {
   const query = readListingQuery(await searchParams);
-  const data = await getListedPets({ category: query.category, q: query.q, pages: query.page, pageSize: PAGE_SIZE });
+  const { page, ...filters } = query;
+  const data = await getListedPets({ ...filters, pages: page, pageSize: PAGE_SIZE });
   const kind = listingKinds.find((k) => k.value === query.category) ?? listingKinds[0];
 
   if (!data) {
@@ -46,17 +49,22 @@ export async function PetResults({ searchParams }: { searchParams: Promise<RawSe
           No {kind.many} found
         </h2>
         <p className="mt-2 max-w-md text-muted-foreground text-pretty">
-          New pets are listed every week. Try another kind, or search with fewer letters.
+          New pets are listed every week. Try another kind, fewer filters, or a shorter search.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-x-6">
           {query.q && (
-            <Link href={listingHref({ category: query.category })} scroll={false} className={quietLink}>
+            <Link href={listingHref({ ...filters, q: "" })} scroll={false} className={quietLink}>
               <span>Clear the search</span>
             </Link>
           )}
           {query.category && (
-            <Link href={listingHref({ q: query.q })} scroll={false} className={quietLink}>
+            <Link href={listingHref({ ...filters, category: "" })} scroll={false} className={quietLink}>
               <span>Search all kinds</span>
+            </Link>
+          )}
+          {countMoreFilters(query) > 0 && (
+            <Link href={listingHref({ category: query.category, q: query.q })} scroll={false} className={quietLink}>
+              <span>Clear age, gender and size</span>
             </Link>
           )}
           <Link href="/dashboard/add-pet" className={quietLink}>
@@ -69,14 +77,32 @@ export async function PetResults({ searchParams }: { searchParams: Promise<RawSe
   }
 
   const count = data.pets.length;
+  const noun = count === 1 ? kind.one : kind.many;
   return (
     <>
-      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+      {/* Sized and set level with the filter panel's "Search and filter". The server sends no total, so a
+          list with more pages reads "12+". */}
+      <div className={resultsBarClass}>
         {/* Polite, so a screen reader hears the new count after each filter change. */}
-        <h2 aria-live="polite" className="text-xl font-semibold tracking-tight sm:text-2xl">
-          {data.hasMore ? "Showing " : ""}
-          <span className="tabular-nums">{count}</span> {count === 1 ? kind.one : kind.many}        </h2>
-        <p className="text-sm text-muted-foreground">Newest listings first</p>
+        <h2 aria-live="polite" className="flex items-center gap-2.5 text-lg font-semibold tracking-tight">
+          <span className="grid h-8 min-w-8 place-items-center rounded-full bg-foreground px-2.5 text-sm text-background tabular-nums">
+            {count}
+            {data.hasMore && "+"}
+          </span>
+          <span>
+            {query.q ? (
+              <>
+                {noun} {count === 1 ? "matches" : "match"} “{query.q}”
+              </>
+            ) : (
+              `${noun} up for adoption`
+            )}
+          </span>
+        </h2>
+        <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
+          <ArrowDownWideNarrow aria-hidden className="size-4" />
+          Newest first
+        </p>
       </div>
 
       <ul className={cn(resultsGridClass, "mt-5 sm:mt-6")}>

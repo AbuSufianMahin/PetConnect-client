@@ -6,20 +6,28 @@ import Link from "next/link";
 import { LoaderCircle, SlidersHorizontal } from "lucide-react";
 import { Sheet, SheetContent, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
-import { type ListingQuery, kindLook, listingHref, listingKinds } from "./listing-params";
+import {
+  type ListingFilters,
+  type MoreFilterKey,
+  countMoreFilters,
+  kindLook,
+  listingHref,
+  listingKinds,
+} from "./listing-params";
+import { MoreFilters } from "./more-filters";
 import { SearchField } from "./search-field";
 
 /*
   Phones and tablets: a pill fixed at the bottom of the screen while the inline filters are scrolled away.
-  It names the active filters and opens them in a bottom sheet: the search, the kinds as tiles, and a
-  button that closes the sheet onto the list. Changes apply at once, as inline, so the list behind updates
+  It names the active filters and opens them in a bottom sheet: the search, the kinds as tiles, age, gender
+  and size, and a button that closes the sheet onto the list. Changes apply at once, as inline, so the list behind updates
   and the button's count follows. The listing controls own the state; this only lays it out.
 */
 export function FilterSheet({
   open,
   onOpenChange,
   pillUp,
-  category,
+  filters,
   q,
   text,
   pending,
@@ -27,20 +35,22 @@ export function FilterSheet({
   onType,
   onClear,
   onChip,
+  onPick,
   onReset,
   onShow,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   pillUp: boolean;
-  category: ListingQuery["category"];
+  filters: ListingFilters;
   q: string;
   text: string;
   pending: boolean;
   shown?: Promise<number | null>;
   onType: (value: string) => void;
   onClear: () => void;
-  onChip: (e: MouseEvent<HTMLAnchorElement>, value: ListingQuery["category"]) => void;
+  onChip: (e: MouseEvent<HTMLAnchorElement>, value: ListingFilters["category"]) => void;
+  onPick: (key: MoreFilterKey, value: string) => void;
   onReset: () => void;
   onShow: () => void;
 }) {
@@ -48,9 +58,11 @@ export function FilterSheet({
   // Read only while the sheet is open; a filter change inside it waits for the new count in its transition.
   const count = open && shown ? use(shown) : null;
 
+  const { category } = filters;
   const kind = listingKinds.find((k) => k.value === category) ?? listingKinds[0];
   const searched = text.trim();
-  const filtered = category !== "" || searched !== "";
+  const extra = countMoreFilters(filters);
+  const filtered = category !== "" || extra > 0 || searched !== "";
   const pill = kindLook(category);
   const PillIcon = category ? pill.icon : SlidersHorizontal;
 
@@ -79,6 +91,7 @@ export function FilterSheet({
           {filtered ? (
             <>
               {kind.label}
+              {extra > 0 && <span className="text-hero-muted"> · {extra === 1 ? "1 filter" : `${extra} filters`}</span>}
               {searched && <span className="text-hero-muted"> · “{searched}”</span>}
             </>
           ) : (
@@ -117,7 +130,7 @@ export function FilterSheet({
                 <li key={label}>
                   <Link
                     ref={current ? currentTileRef : undefined}
-                    href={listingHref({ category: value, q })}
+                    href={listingHref({ ...filters, category: value, q })}
                     scroll={false}
                     onClick={(e) => onChip(e, value)}
                     aria-current={current || undefined}
@@ -138,6 +151,7 @@ export function FilterSheet({
               );
             })}
           </ul>
+          <MoreFilters filters={filters} onPick={onPick} className="mt-6 pb-2" />
         </div>
 
         <SheetFooter className="flex-row items-center gap-2 border-t border-border px-5 pt-3 pb-4">

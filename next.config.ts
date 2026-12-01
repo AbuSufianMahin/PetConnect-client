@@ -13,14 +13,6 @@ const nextConfig: NextConfig = {
     remotePatterns: [new URL("https://res.cloudinary.com/dlrzwaoga/image/upload/**")],
   },
   partialPrefetching: true,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
 };
 
 export default nextConfig;

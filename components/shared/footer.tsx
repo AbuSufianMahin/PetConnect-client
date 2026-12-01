@@ -1,8 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { cn } from "@/lib/utils";
-import { buttonVariants } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
 import { Container } from "./container";
 
 const columns = [
@@ -37,29 +34,7 @@ export async function Footer() {
   return (
     <footer className="bg-inverse text-inverse-foreground">
       <Container>
-        <div className="grid gap-6 py-16 md:py-24 lg:grid-cols-12 lg:items-end">
-          <h2 className="text-4xl leading-[1.05] font-normal tracking-[-0.03em] text-balance sm:text-5xl lg:col-span-6 lg:text-6xl">
-            A pet near you is waiting for a home.
-          </h2>
-          <div className="lg:col-span-6">
-            <p className="max-w-xl text-lg text-inverse-muted">
-              Browse the pets listed for adoption, or fund the care of one still recovering.
-            </p>
-            <Link
-              href="/pet-listing"
-              className={cn(
-                buttonVariants({ size: "lg" }),
-                "mt-6 h-14 w-full justify-between px-6 text-lg",
-                "bg-inverse-foreground text-inverse hover:bg-inverse-foreground/90 focus-visible:outline-inverse-foreground",
-              )}
-            >
-              Find a pet to adopt
-              <ArrowRight aria-hidden className="transition-transform group-hover/button:translate-x-0.5" />
-            </Link>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 gap-x-6 gap-y-12 border-t border-inverse-foreground/15 py-14 lg:grid-cols-12">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 pt-16 pb-14 md:pt-20 lg:grid-cols-12">
           <div className="col-span-2 lg:col-span-6">
             <Link href="/" className="group inline-flex max-w-full items-center gap-3 rounded-lg sm:gap-4">
               <Image

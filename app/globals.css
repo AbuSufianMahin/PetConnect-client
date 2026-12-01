@@ -230,6 +230,13 @@
   }
 }
 
+/* Home closing call: its waves slide left by half their width, which is one whole repeat, so the loop has no seam. */
+@keyframes wave-drift {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

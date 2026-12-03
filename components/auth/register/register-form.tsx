@@ -2,16 +2,24 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { ArrowRight, ImagePlus, Pencil, Plus } from "lucide-react";
-import { useForm } from "react-hook-form";
+import { ArrowRight, ImagePlus, Loader2, Pencil, Plus } from "lucide-react";
+import { useController, useForm } from "react-hook-form";
+import { toast } from "sonner";
+import { useAuth } from "@/hooks/use-auth";
+import { useAuthRedirect } from "@/hooks/use-auth-redirect";
+import { uploadImage } from "@/lib/cloudinary";
+import { getFirebaseAuthError } from "@/lib/firebase";
+import { saveUser } from "@/lib/users";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
-import { FormField, fieldClass } from "./form-field";
-import { PasswordInput } from "./password-input";
+import { FormField, fieldClass } from "../form-field";
+import { PasswordInput } from "../password-input";
+import { type PickedPhoto, PhotoCropDialog } from "./photo-crop-dialog";
 
 type RegisterValues = {
-  photo: FileList;
+  // The cropped photo, not the file picked: it's set when the crop is saved.
+  photo: File | null;
   name: string;
   email: string;
   password: string;
@@ -23,17 +31,50 @@ const strongPassword = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).+$/;
 export function RegisterForm() {
   const {
     register,
+    control,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm<RegisterValues>();
+  } = useForm<RegisterValues>({ defaultValues: { photo: null } });
+  const { signUpEmailUser, updateUserProfile, isSigningIn, setIsSigningIn } = useAuth();
+  const { redirectWithWelcome, isRedirecting } = useAuthRedirect();
+  // Destructured: the React lint reads any property of `field` as a ref read during render, because `field` holds the ref.
+  const {
+    field: { ref: photoInputRef, name: photoName, onBlur: onPhotoBlur, onChange: setPhoto },
+  } = useController({
+    name: "photo",
+    control,
+    rules: { required: "Add a profile photo" },
+  });
+
+  // The picked file waits in the crop dialog; only the cropped result reaches the form and the preview.
+  const [picked, setPicked] = useState<PickedPhoto | null>(null);
+  useEffect(() => () => {
+    if (picked) URL.revokeObjectURL(picked.src);
+  }, [picked]);
 
   const [preview, setPreview] = useState<string | null>(null);
   useEffect(() => () => {
     if (preview) URL.revokeObjectURL(preview);
   }, [preview]);
 
-  // Firebase sign-up, the photo upload and saving the user come with the auth migration.
-  const onSubmit = handleSubmit(async () => {});
+  // The account is created first, so a taken email stops before the photo is uploaded.
+  const onSubmit = handleSubmit(async ({ photo, name, email, password }) => {
+    setIsSigningIn(true);
+    try {
+      const { user } = await signUpEmailUser(email, password);
+      // The photo is required, so it's here once the form is valid.
+      const photoURL = await uploadImage(photo!, "users");
+      await updateUserProfile(user, { displayName: name, photoURL });
+      await saveUser(user);
+      redirectWithWelcome("Welcome to PetConnect!");
+    } catch (error) {
+      toast.error("Couldn't create your account", {
+        description: getFirebaseAuthError((error as { code?: string }).code ?? ""),
+      });
+      // Only on failure: after a sign-in the loading lasts until the next page is on screen.
+      setIsSigningIn(false);
+    }
+  });
 
   return (
     <form noValidate onSubmit={onSubmit} className="grid gap-4">
@@ -70,15 +111,27 @@ export function RegisterForm() {
               className="sr-only"
               aria-invalid={!!errors.photo}
               aria-describedby={errors.photo ? "photo-note" : undefined}
-              {...register("photo", {
-                required: "Add a profile photo",
-                onChange: (e: React.ChangeEvent<HTMLInputElement>) => {
-                  const file = e.target.files?.[0];
-                  setPreview(file ? URL.createObjectURL(file) : null);
-                },
-              })}
+              ref={photoInputRef}
+              name={photoName}
+              onBlur={onPhotoBlur}
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                if (file) setPicked({ src: URL.createObjectURL(file), name: file.name });
+                // Cleared so picking the same file again still opens the cropper.
+                e.target.value = "";
+              }}
             />
           </label>
+
+          <PhotoCropDialog
+            photo={picked}
+            onCancel={() => setPicked(null)}
+            onSave={(file) => {
+              setPhoto(file);
+              setPreview(URL.createObjectURL(file));
+              setPicked(null);
+            }}
+          />
 
           <div className="min-w-0 flex-1">
             <FormField id="name" label="Name" error={errors.name?.message}>
@@ -152,11 +205,16 @@ export function RegisterForm() {
 
       <Button
         type="submit"
-        disabled={isSubmitting}
-        className="mt-1 h-11 w-full rounded-xl text-[0.9375rem] hover:-translate-y-px hover:shadow-md hover:shadow-primary/20"
+        disabled={isSigningIn}
+        aria-busy={isSubmitting || isRedirecting}
+        className="mt-1 h-11 w-full rounded-xl text-[0.9375rem]"
       >
         Create account
-        <ArrowRight aria-hidden className="transition-transform duration-300 group-hover/button:translate-x-1" />
+        {isSubmitting || isRedirecting ? (
+          <Loader2 aria-hidden className="animate-spin" />
+        ) : (
+          <ArrowRight aria-hidden className="transition-transform duration-200 group-hover/button:translate-x-0.5" />
+        )}
       </Button>
     </form>
   );

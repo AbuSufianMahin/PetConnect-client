@@ -1,11 +1,13 @@
 import { getApp, getApps, initializeApp } from "firebase/app";
 import {
   browserLocalPersistence,
+  createUserWithEmailAndPassword,
   indexedDBLocalPersistence,
   initializeAuth,
   onAuthStateChanged,
   signInWithEmailAndPassword,
   signOut,
+  updateProfile,
   type User,
 } from "firebase/auth";
 
@@ -21,7 +23,7 @@ const firebaseConfig = {
 // Reuse the app across hot reloads instead of initialising it twice.
 const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 
-// initializeAuth instead of getAuth: getAuth also bundles the Google/GitHub popup code into every page.
+// initializeAuth instead of getAuth: getAuth also bundles the Google popup code into every page.
 // The popup code is added only where it is used (lib/firebase-popup.ts). The same storage as getAuth's
 // default, so existing sessions carry over. Calling it again with the same options returns the same instance.
 export const auth = initializeAuth(app, { persistence: [indexedDBLocalPersistence, browserLocalPersistence] });
@@ -29,6 +31,9 @@ export const auth = initializeAuth(app, { persistence: [indexedDBLocalPersistenc
 // What the auth provider needs. It loads this file with import(), so Firebase is not in any page's first download.
 export const watchAuth = (onChange: (user: User | null) => void) => onAuthStateChanged(auth, onChange);
 export const signInEmail = (email: string, password: string) => signInWithEmailAndPassword(auth, email, password);
+export const signUpEmail = (email: string, password: string) => createUserWithEmailAndPassword(auth, email, password);
+export const updateUserProfile = (user: User, profile: { displayName: string; photoURL: string }) =>
+  updateProfile(user, profile);
 export const logOut = () => signOut(auth);
 
 // Firebase error codes, in words a person can act on.

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { AuthHeader } from "@/components/auth/auth-header";
-import { LoginForm } from "@/components/auth/login-form";
+import { LoginForm } from "@/components/auth/login/login-form";
 import { SocialButtons } from "@/components/auth/social-buttons";
 
 export const metadata: Metadata = {

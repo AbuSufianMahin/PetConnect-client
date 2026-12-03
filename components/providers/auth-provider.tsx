@@ -6,20 +6,25 @@ import type { User, UserCredential } from "firebase/auth";
 export type AuthContextValue = {
   user: User | null;
   isAuthLoading: boolean;
-  // True while any login (email, Google or GitHub) is running, so every login button can be disabled.
+  // True while any login (email or Google) is running, so every login button can be disabled.
   isSigningIn: boolean;
   setIsSigningIn: (signingIn: boolean) => void;
   signInEmailUser: (email: string, password: string) => Promise<UserCredential>;
+  signUpEmailUser: (email: string, password: string) => Promise<UserCredential>;
+  updateUserProfile: (user: User, profile: { displayName: string; photoURL: string }) => Promise<void>;
   logOutUser: () => Promise<void>;
 };
 
 export const AuthContext = createContext<AuthContextValue | null>(null);
 
 // Firebase is fetched with import(), after the page has loaded, so it is not part of any page's first download.
-// Google and GitHub sign-in live in lib/firebase-popup.ts, imported by the login buttons themselves.
+// Google sign-in lives in lib/firebase-popup.ts, imported by the login buttons themselves.
 const loadFirebase = () => import("@/lib/firebase");
 
 const signInEmailUser = async (email: string, password: string) => (await loadFirebase()).signInEmail(email, password);
+const signUpEmailUser = async (email: string, password: string) => (await loadFirebase()).signUpEmail(email, password);
+const updateUserProfile = async (user: User, profile: { displayName: string; photoURL: string }) =>
+  (await loadFirebase()).updateUserProfile(user, profile);
 const logOutUser = async () => (await loadFirebase()).logOut();
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
@@ -45,7 +50,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <AuthContext value={{ user, isAuthLoading, isSigningIn, setIsSigningIn, signInEmailUser, logOutUser }}>
+    <AuthContext
+      value={{ user, isAuthLoading, isSigningIn, setIsSigningIn, signInEmailUser, signUpEmailUser, updateUserProfile, logOutUser }}
+    >
       {children}
     </AuthContext>
   );

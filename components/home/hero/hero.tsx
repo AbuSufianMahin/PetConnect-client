@@ -12,7 +12,8 @@ export function Hero() {
           <div className="relative">
             <div className="overflow-hidden bg-hero text-hero-foreground">
               <div className="grid items-end gap-4 px-4 pt-10 sm:px-10 md:px-16 md:pt-14 lg:grid-cols-[1fr_1.12fr] lg:gap-8 lg:pt-14">
-                <div className="relative z-1 self-center pb-2 text-center animate-rise lg:pb-16 lg:text-left">
+                {/* [--rise-from:0.01]: so Chrome counts the heading as painted on the first frame (see globals.css). */}
+                <div className="relative z-1 self-center pb-2 text-center animate-rise [--rise-from:0.01] lg:pb-16 lg:text-left">
                   <h1
                     id="hero-title"
                     className="text-[clamp(2rem,9.5vw,2.5rem)] leading-[1.04] font-semibold tracking-[-0.035em] sm:text-[clamp(2.5rem,6vw,3rem)] lg:text-[clamp(2.5rem,4.8vw,4.5rem)]"

@@ -40,6 +40,7 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 docs
+documentation
 graft
 # design skill scratch (history, chrome profile)
 /.taste-skill/

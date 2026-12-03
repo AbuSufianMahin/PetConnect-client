@@ -8,10 +8,10 @@ import { FcGoogle } from "react-icons/fc";
 import type { User } from "firebase/auth";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import type { SocialProvider } from "@/components/providers/auth-provider";
 import { useAuth } from "@/hooks/use-auth";
 import { axiosPublic } from "@/lib/api";
 import { getFirebaseAuthError } from "@/lib/firebase";
+import { type SocialProvider, signInWithSocial } from "@/lib/firebase-popup";
 import { getRedirectPath } from "@/lib/utils";
 
 const socialClass =
@@ -41,7 +41,7 @@ async function saveUser(user: User) {
 // Google and GitHub sign-in, below the email form. Used on both login and register:
 // a first sign-in creates the account, so the user is saved to the server each time (it skips duplicates).
 export function SocialButtons() {
-  const { signInWithSocial, isSigningIn, setIsSigningIn } = useAuth();
+  const { isSigningIn, setIsSigningIn } = useAuth();
   const router = useRouter();
   const [isGoogleClicked, setIsGoogleClicked] = useState(false);
   const [isGithubClicked, setIsGithubClicked] = useState(false);

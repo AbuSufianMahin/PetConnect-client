@@ -1,21 +1,18 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
-import { ArrowRight, LayoutDashboard, LogOut } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/hooks/use-auth";
 import { cn } from "@/lib/utils";
 import { inkGhost, inkSolid } from "../ink";
-import { UserAvatar } from "./user-avatar";
+
+// Loaded only when someone is signed in. Until it arrives, an avatar-sized space holds its place.
+const AccountMenu = dynamic(() => import("./account-menu").then((m) => m.AccountMenu), {
+  ssr: false,
+  loading: () => <span aria-hidden className="hidden size-10 rounded-full lg:block" />,
+});
 
 // The bar's right end: the account menu when signed in, otherwise Log in and Create account.
 export function NavAccount() {
@@ -38,28 +35,5 @@ export function NavAccount() {
     );
   }
 
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger aria-label="Account menu" className="hidden rounded-full lg:block">
-        <UserAvatar user={user} />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-60">
-        <DropdownMenuGroup>
-          <DropdownMenuLabel>
-            <span className="block truncate font-medium text-foreground">{user.displayName}</span>
-            <span className="block truncate">{user.email}</span>
-          </DropdownMenuLabel>
-        </DropdownMenuGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem render={<Link href="/dashboard" />}>
-          <LayoutDashboard aria-hidden />
-          Dashboard
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => logOutUser()}>
-          <LogOut aria-hidden />
-          Log out
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
-  );
+  return <AccountMenu user={user} onLogOut={() => logOutUser()} />;
 }

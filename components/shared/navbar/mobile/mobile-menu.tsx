@@ -1,139 +1,49 @@
 "use client";
 
-import { type CSSProperties, useState } from "react";
-import Link from "next/link";
-import { ArrowRight, LayoutDashboard, LogOut, Menu } from "lucide-react";
-import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { useAuth } from "@/hooks/use-auth";
+import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
+import { Menu } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { inkOutline } from "../ink";
-import { UserAvatar } from "../account/user-avatar";
-import {
-  adoptLinks,
-  browseCampaigns,
-  campaignMemberLinks,
-  navWords,
-  petKinds,
-  rehomeLinks,
-} from "../nav-data";
-import { SheetGroup } from "./sheet-group";
-import { SheetLinks } from "./sheet-links";
 
-// Phones and tablets: the same groups as the desktop panels, with the account links only once signed in.
+const loadSheet = () => import("./mobile-menu-sheet").then((m) => m.MobileMenuSheet);
+const MobileMenuSheet = dynamic(loadSheet, { ssr: false });
+
+// Phones and tablets: the menu button. The sheet's code is fetched once the page is idle (and only below lg,
+// where the button shows), so it stays out of the first download and the first tap still opens it at once.
 export function MobileMenu({ toggleClass }: { toggleClass: string }) {
-  const { user, logOutUser } = useAuth();
   const [open, setOpen] = useState(false);
-  const close = () => setOpen(false);
+  // Mounted on the first tap and kept, so the sheet can play its closing animation.
+  const [used, setUsed] = useState(false);
+
+  useEffect(() => {
+    if (matchMedia("(min-width: 64rem)").matches) return;
+    if (!("requestIdleCallback" in window)) {
+      const t = setTimeout(loadSheet, 1500);
+      return () => clearTimeout(t);
+    }
+    const id = requestIdleCallback(() => loadSheet());
+    return () => cancelIdleCallback(id);
+  }, []);
 
   return (
-    <Sheet open={open} onOpenChange={setOpen}>
-      <SheetTrigger render={<Button variant="outline" size="icon-lg" className={cn(inkOutline, "lg:hidden")} aria-label="Open menu" />}>
+    <>
+      <Button
+        variant="outline"
+        size="icon-lg"
+        className={cn(inkOutline, "lg:hidden")}
+        aria-label="Open menu"
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        onClick={() => {
+          setUsed(true);
+          setOpen(true);
+        }}
+      >
         <Menu aria-hidden />
-      </SheetTrigger>
-      <SheetContent className="data-[side=right]:w-full data-[side=right]:sm:max-w-sm">
-        <SheetHeader>
-          <SheetTitle>Menu</SheetTitle>
-        </SheetHeader>
-
-        <nav aria-label="Main" className="min-h-0 flex-1 overflow-y-auto px-6 pb-4">
-          {navWords.map(({ name, href, icon: Icon }) => (
-            <Link
-              key={href}
-              href={href}
-              onClick={close}
-              className="flex h-14 items-center gap-3 border-b border-border text-xl font-medium"
-            >
-              <Icon aria-hidden className="size-5 text-primary" />
-              {name}
-            </Link>
-          ))}
-
-          <SheetGroup title="Adopt by kind">
-            <ul className="grid grid-cols-2 gap-x-4">
-              {petKinds.map(({ name, href, icon: Icon, tint }) => (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    onClick={close}
-                    style={{ "--tint": tint } as CSSProperties}
-                    className="flex h-12 items-center gap-3 font-medium"
-                  >
-                    <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[color-mix(in_oklab,var(--tint)_16%,var(--popover))] text-(--tint)">
-                      <Icon aria-hidden className="size-4" />
-                    </span>
-                    {name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            {user && <SheetLinks links={adoptLinks} tile="bg-band-warm" onNavigate={close} />}
-          </SheetGroup>
-
-          {user && (
-            <SheetGroup title="Rehome a pet">
-              <SheetLinks links={rehomeLinks} tile="bg-band-warm" onNavigate={close} />
-            </SheetGroup>
-          )}
-
-          <SheetGroup title="Campaigns">
-            <SheetLinks
-              links={user ? [browseCampaigns, ...campaignMemberLinks] : [browseCampaigns]}
-              tile="bg-band-cool"
-              onNavigate={close}
-            />
-          </SheetGroup>
-        </nav>
-
-        <div className="space-y-3 border-t border-border p-6">
-          <div className="flex items-center justify-between sm:hidden">
-            <span className="font-medium">Theme</span>
-            <AnimatedThemeToggler className={toggleClass} />
-          </div>
-          {user ? (
-            <>
-              <div className="flex items-center gap-3">
-                <UserAvatar user={user} />
-                <div className="min-w-0">
-                  <p className="truncate font-semibold">{user.displayName}</p>
-                  <p className="truncate text-muted-foreground">{user.email}</p>
-                </div>
-              </div>
-              <Link href="/dashboard" onClick={close} className={cn(buttonVariants({ size: "lg" }), "w-full")}>
-                <LayoutDashboard aria-hidden />
-                Open dashboard
-              </Link>
-              <Button
-                variant="outline"
-                size="lg"
-                className="w-full"
-                onClick={() => {
-                  close();
-                  logOutUser();
-                }}
-              >
-                <LogOut aria-hidden />
-                Log out
-              </Button>
-            </>
-          ) : (
-            <>
-              <Link
-                href="/login"
-                onClick={close}
-                className={cn(buttonVariants({ variant: "outline", size: "lg" }), "w-full")}
-              >
-                Log in
-              </Link>
-              <Link href="/register" onClick={close} className={cn(buttonVariants({ size: "lg" }), "w-full sm:hidden")}>
-                Create account
-                <ArrowRight aria-hidden />
-              </Link>
-            </>
-          )}
-        </div>
-      </SheetContent>
-    </Sheet>
+      </Button>
+      {used && <MobileMenuSheet open={open} onOpenChange={setOpen} toggleClass={toggleClass} />}
+    </>
   );
 }

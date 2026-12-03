@@ -1,5 +1,13 @@
 import { getApp, getApps, initializeApp } from "firebase/app";
-import { getAuth } from "firebase/auth";
+import {
+  browserLocalPersistence,
+  indexedDBLocalPersistence,
+  initializeAuth,
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  signOut,
+  type User,
+} from "firebase/auth";
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -13,7 +21,15 @@ const firebaseConfig = {
 // Reuse the app across hot reloads instead of initialising it twice.
 const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 
-export const auth = getAuth(app);
+// initializeAuth instead of getAuth: getAuth also bundles the Google/GitHub popup code into every page.
+// The popup code is added only where it is used (lib/firebase-popup.ts). The same storage as getAuth's
+// default, so existing sessions carry over. Calling it again with the same options returns the same instance.
+export const auth = initializeAuth(app, { persistence: [indexedDBLocalPersistence, browserLocalPersistence] });
+
+// What the auth provider needs. It loads this file with import(), so Firebase is not in any page's first download.
+export const watchAuth = (onChange: (user: User | null) => void) => onAuthStateChanged(auth, onChange);
+export const signInEmail = (email: string, password: string) => signInWithEmailAndPassword(auth, email, password);
+export const logOut = () => signOut(auth);
 
 // Firebase error codes, in words a person can act on.
 export function getFirebaseAuthError(code: string) {

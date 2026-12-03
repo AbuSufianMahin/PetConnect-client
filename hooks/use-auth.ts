@@ -1,13 +1,17 @@
 "use client";
 
-// Placeholder until the Firebase AuthProvider is migrated from the React app.
-// The navbar reads only these fields, so swapping the source later is one change.
+import { useContext } from "react";
+import { AuthContext } from "@/components/providers/auth-provider";
+
+// The fields the UI reads from the signed-in user; Firebase's User satisfies it.
 export type AuthUser = {
   displayName: string | null;
   email: string | null;
   photoURL: string | null;
 };
 
-export function useAuth(): { user: AuthUser | null; logOutUser: () => Promise<void> } {
-  return { user: null, logOutUser: async () => {} };
+export function useAuth() {
+  const value = useContext(AuthContext);
+  if (!value) throw new Error("useAuth must be used inside AuthProvider");
+  return value;
 }

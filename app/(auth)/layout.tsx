@@ -24,7 +24,7 @@ export default function AuthLayout({
           </Link>
         </header>
 
-        <main id="main" className="mx-auto flex w-full max-w-124 flex-1 flex-col py-4 sm:py-6 lg:pt-[clamp(1rem,calc((100dvh_-_700px)_/_2_+_1rem),6rem)]">
+        <main id="main" className="mx-auto flex w-full max-w-124 flex-1 flex-col py-4 sm:py-6 lg:pt-[clamp(1rem,calc((100dvh-700px)/2+1rem),6rem)]">
           <AuthSwitch />
           <div className="mt-8">{children}</div>
         </main>

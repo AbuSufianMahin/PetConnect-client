@@ -11,7 +11,12 @@ export function PasswordInput({ className, ...props }: Omit<React.ComponentProps
   const [shown, setShown] = useState(false);
   return (
     <div className="relative">
-      <Input type={shown ? "text" : "password"} className={cn(fieldClass, "pr-13", className)} {...props} />
+      {/* Edge adds its own reveal eye to password fields; hide it so only ours shows. */}
+      <Input
+        type={shown ? "text" : "password"}
+        className={cn(fieldClass, "pr-13 [&::-ms-reveal]:hidden", className)}
+        {...props}
+      />
       <Button
         type="button"
         variant="ghost"

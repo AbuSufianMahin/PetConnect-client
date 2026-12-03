@@ -28,6 +28,8 @@
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
+  --color-warning: var(--warning);
+  --color-success: var(--success);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -76,6 +78,8 @@
   --accent: #ecebe7;
   --accent-foreground: #18161d;
   --destructive: oklch(0.577 0.245 27.325);
+  --warning: oklch(0.555 0.163 48.998);
+  --success: oklch(0.527 0.154 150.069);
   --border: color-mix(in oklab, #18161d 11%, transparent);
   --input: color-mix(in oklab, #18161d 18%, transparent);
   --ring: #3f3474;
@@ -135,6 +139,8 @@
   --accent: #24232a;
   --accent-foreground: #ecebe7;
   --destructive: oklch(0.704 0.191 22.216);
+  --warning: oklch(0.828 0.189 84.429);
+  --success: oklch(0.792 0.209 151.711);
   --border: color-mix(in oklab, #ecebe7 11%, transparent);
   --input: color-mix(in oklab, #ecebe7 17%, transparent);
   --ring: #b9b0e6;

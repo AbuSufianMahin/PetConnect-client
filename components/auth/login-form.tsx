@@ -1,7 +1,12 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Loader2 } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
+import { useAuth } from "@/hooks/use-auth";
+import { getFirebaseAuthError } from "@/lib/firebase";
+import { getRedirectPath } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { FormField, fieldClass } from "./form-field";
@@ -15,12 +20,27 @@ export function LoginForm() {
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<LoginValues>();
+  const { signInEmailUser, isSigningIn, setIsSigningIn } = useAuth();
+  const router = useRouter();
 
-  // Firebase email sign-in comes with the auth migration.
-  const onSubmit = handleSubmit(async () => {});
+  const onSubmit = handleSubmit(async ({ email, password }) => {
+    setIsSigningIn(true);
+    try {
+      await signInEmailUser(email, password);
+      router.replace(getRedirectPath());
+      toast.success("Welcome back to PetConnect!");
+    } catch (error) {
+      toast.error("Couldn't log you in", {
+        description: getFirebaseAuthError((error as { code?: string }).code ?? ""),
+      });
+    } finally {
+      setIsSigningIn(false);
+    }
+  });
 
   return (
     <form noValidate onSubmit={onSubmit} className="grid gap-4">
+
       <FormField id="email" label="Email" error={errors.email?.message}>
         <Input
           id="email"
@@ -47,11 +67,17 @@ export function LoginForm() {
 
       <Button
         type="submit"
-        disabled={isSubmitting}
-        className="mt-1 h-11 w-full rounded-xl text-[0.9375rem] hover:-translate-y-px hover:shadow-md hover:shadow-primary/20"
+        disabled={isSigningIn}
+        aria-busy={isSubmitting}
+        // While signing in the button is disabled, the label stays put and the arrow turns into a spinner.
+        className="mt-1 h-11 w-full rounded-xl text-[0.9375rem]"
       >
         Log in
-        <ArrowRight aria-hidden className="transition-transform duration-300 group-hover/button:translate-x-1" />
+        {isSubmitting ? (
+          <Loader2 aria-hidden className="animate-spin" />
+        ) : (
+          <ArrowRight aria-hidden className="transition-transform duration-200 group-hover/button:translate-x-0.5" />
+        )}
       </Button>
     </form>
   );

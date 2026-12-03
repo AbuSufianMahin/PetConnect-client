@@ -11,7 +11,8 @@ export type Pet = {
   petLocation: string;
   shortDescription: string;
   longDescription: string;
-  photoURL: string;
+  photoURL: string; // the cover photo, used on cards
+  photos?: string[]; // all of the pet's photos, up to 5, cover first; older listings have only photoURL
   ownerEmail: string;
   createdAt: string;
   adoption_status: AdoptionStatus;

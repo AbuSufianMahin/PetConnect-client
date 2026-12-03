@@ -1,3 +1,4 @@
+import { isAxiosError } from "axios";
 import { cacheLife } from "next/cache";
 import { axiosPublic } from "@/lib/api";
 import type { Pet, PetSummary } from "@/types/pet";
@@ -16,6 +17,22 @@ export async function getRecentPets(): Promise<RecentPet[] | null> {
   } catch {
     cacheLife("seconds"); // try again soon if the server was down
     return null;
+  }
+}
+
+// One pet by id, whatever its adoption status. Null when there is no such pet. A failed request throws, so
+// the error is not cached and the next visit asks again.
+export async function getPet(id: string): Promise<Pet | null> {
+  "use cache";
+  cacheLife("minutes");
+  // The server turns the id into an ObjectId; anything but 24 hex characters would make it fail with a 500.
+  if (!/^[a-f\d]{24}$/i.test(id)) return null;
+  try {
+    const { data } = await axiosPublic.get<Pet>("/pet-details", { params: { petId: id } });
+    return data;
+  } catch (error) {
+    if (isAxiosError(error) && error.response?.status === 404) return null;
+    throw error;
   }
 }
 

@@ -88,7 +88,8 @@ export default function PetListingPage({ searchParams }: PageProps<"/pet-listing
             </Suspense>
           </aside>
 
-          <div id="pet-results" className="min-w-0 transition-opacity duration-300 group-has-data-pending/browse:opacity-45">
+          {/* Stretched to the row, so the empty state can stand as tall as the filter column. */}
+          <div id="pet-results" className="min-w-0 lg:self-stretch transition-opacity duration-300 group-has-data-pending/browse:opacity-45">
             <Suspense
               fallback={
                 <>

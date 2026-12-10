@@ -1,12 +1,11 @@
 import Link from "next/link";
-import { ArrowDownWideNarrow, ArrowRight, RotateCw, SearchX } from "lucide-react";
+import { ArrowDownWideNarrow, ArrowRight, RotateCw } from "lucide-react";
 import { PetPassCard } from "@/components/pets/pet-pass-card";
 import { buttonVariants } from "@/components/ui/button";
 import { getListedPets } from "@/lib/pets-data";
 import { cn } from "@/lib/utils";
 import {
   type RawSearchParams,
-  countMoreFilters,
   listingHref,
   listingKinds,
   PAGE_SIZE,
@@ -14,6 +13,7 @@ import {
   resultsBarClass,
   resultsGridClass,
 } from "./listing-params";
+import { EmptyResults } from "./empty-results";
 import { ShowMorePets } from "./show-more-pets";
 
 const quietLink =
@@ -39,42 +39,7 @@ export async function PetResults({ searchParams }: { searchParams: Promise<RawSe
     );
   }
 
-  if (data.pets.length === 0) {
-    return (
-      <div className="grid justify-items-center rounded-[1.75rem] border border-dashed border-border px-6 py-14 text-center sm:py-20">
-        <span className="grid size-16 place-items-center rounded-full bg-muted text-muted-foreground">
-          <SearchX aria-hidden className="size-7" strokeWidth={1.75} />
-        </span>
-        <h2 aria-live="polite" className="mt-5 text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
-          No {kind.many} found
-        </h2>
-        <p className="mt-2 max-w-md text-muted-foreground text-pretty">
-          New pets are listed every week. Try another kind, fewer filters, or a shorter search.
-        </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-x-6">
-          {query.q && (
-            <Link href={listingHref({ ...filters, q: "" })} scroll={false} className={quietLink}>
-              <span>Clear the search</span>
-            </Link>
-          )}
-          {query.category && (
-            <Link href={listingHref({ ...filters, category: "" })} scroll={false} className={quietLink}>
-              <span>Search all kinds</span>
-            </Link>
-          )}
-          {countMoreFilters(query) > 0 && (
-            <Link href={listingHref({ category: query.category, q: query.q })} scroll={false} className={quietLink}>
-              <span>Clear age, gender and size</span>
-            </Link>
-          )}
-          <Link href="/dashboard/add-pet" className={quietLink}>
-            <span>List a pet</span>
-            <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
-          </Link>
-        </div>
-      </div>
-    );
-  }
+  if (data.pets.length === 0) return <EmptyResults query={query} />;
 
   const count = data.pets.length;
   const noun = count === 1 ? kind.one : kind.many;

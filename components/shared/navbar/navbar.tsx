@@ -8,7 +8,7 @@ import { inkOutline } from "./ink";
 import { MobileMenu } from "./mobile/mobile-menu";
 import { NavAccount } from "./account/nav-account";
 
-const toggleClass = buttonVariants({ variant: "outline", size: "icon-lg" });
+const toggleClass = buttonVariants({ variant: "outline", size: "icon" });
 
 // A server component: only the active-link mark, the account end, the phone menu and the theme toggle
 // run on the client. The bar is full width in the footer's ink, so the page opens and closes on the same colour;

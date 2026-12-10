@@ -31,7 +31,7 @@ export function MobileMenu({ toggleClass }: { toggleClass: string }) {
     <>
       <Button
         variant="outline"
-        size="icon-lg"
+        size="icon"
         className={cn(inkOutline, "lg:hidden")}
         aria-label="Open menu"
         aria-haspopup="dialog"

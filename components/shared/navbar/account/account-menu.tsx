@@ -20,7 +20,7 @@ export function AccountMenu({ user, onLogOut }: { user: AuthUser; onLogOut: () =
   return (
     <DropdownMenu>
       <DropdownMenuTrigger aria-label="Account menu" className="hidden rounded-full lg:block">
-        <UserAvatar user={user} />
+        <UserAvatar user={user} className="size-9" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-60">
         <DropdownMenuGroup>
